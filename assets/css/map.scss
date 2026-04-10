@@ -1,0 +1,236 @@
+/* Custom Popup */
+
+.mapboxgl-popup-asitraffic .mapboxgl-popup-tip {
+    display: none;
+}
+
+.mapboxgl-popup-asitraffic .mapboxgl-popup-content {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.875rem;
+    color: #333;
+}
+
+.mapboxgl-popup-asitraffic .mapboxgl-popup-close-button {
+    color: #666;
+    font-size: 1rem;
+    height: 1.25rem;
+    width: 1.25rem;
+    border-radius: 50%;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 555;
+    background-color: #eee;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mapboxgl-popup-asitraffic .mapboxgl-popup-content-inner {
+    min-width: 20rem;
+    background: #fff;
+    border: 0;
+    border-radius: 0.25rem !important;
+    padding: 0.5rem;
+}
+
+.dark-mode .mapboxgl-popup-asitraffic .mapboxgl-popup-content-inner .table tbody tr td {
+    color: #333;
+}
+
+.mapboxgl-popup-asitraffic .mapboxgl-popup-content-inner .marker-title {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    padding-right: 2rem;
+}
+
+//Location Vehicle 
+.location-vehicle-marker {
+    background-image: url(../img/location-maker.svg);
+    background-size: cover;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+
+    //position: relative;
+    &.car {
+        background-image: url(../img/icon-isometric-car.svg);
+        background-size: cover;
+        background-position: 50% 50%;
+        background-repeat: no-repeat;
+    }
+
+    &.motobike {
+        background-image: url(../img/icon-isometric-motobike.svg);
+        background-size: 80%;
+        background-position: 50% 50%;
+        background-repeat: no-repeat;
+    }
+
+    &.truck {
+        background-image: url(../img/icon-isometric-truck.svg);
+        background-size: 80%;
+        background-position: 50% 50%;
+        background-repeat: no-repeat;
+    }
+
+    &.police {
+        background-image: url(../img/icon-isometric-police.svg);
+        background-size: 80%;
+        background-position: 50% 50%;
+        background-repeat: no-repeat;
+    }
+
+    &.ghost {
+        background-image: url(../img/location-ghost.svg);
+        background-size: 80%;
+        background-position: 50% 50%;
+        background-repeat: no-repeat;
+    }
+}
+
+.location-vehicle-marker div.count {
+    position: absolute;
+    background: #fff;
+    background: rgb(255, 255, 255);
+    background: -moz-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(242, 242, 242, 1) 100%);
+    background: -webkit-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(242, 242, 242, 1) 100%);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(242, 242, 242, 1) 100%);
+    border-radius: 2px;
+    padding: 0 5px;
+    border-radius: 15px;
+    width: 48px;
+    height: 24px;
+    color: #124680;
+    top: -24px;
+    left: 50%;
+    margin-left: -20px;
+    text-align: center;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+
+.location-vehicle-marker div.count:after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 4px 4px 0 4px;
+    border-color: rgba(242, 242, 242, 1) transparent transparent transparent;
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    margin-left: -4px;
+}
+
+//Location Marker 
+.location-default-marker {
+    background-image: url(../img/icon-location.svg);
+    background-size: 40px 40px;
+    background-position: 50% 0%;
+    background-repeat: no-repeat;
+    width: 48px;
+    height: 72px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+
+    //position: relative;
+    &.deactive {
+        background-image: url(../img/icon-location-deactive.svg);
+        background-size: 40px 40px;
+        background-position: 50% 4px;
+        background-repeat: no-repeat;
+
+        .count {
+            display: none;
+        }
+    }
+
+    &.alert {
+        background-image: url(../img/icon-location-alert.svg);
+        background-size: 40px 40px;
+        background-position: 50% 4px;
+        background-repeat: no-repeat;
+    }
+}
+
+.location-default-marker div.count {
+    position: absolute;
+    background: #fff;
+    background: rgb(255, 255, 255);
+    background: -moz-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(242, 242, 242, 1) 100%);
+    background: -webkit-linear-gradient(top, rgba(255, 255, 255, 1) 0%, rgba(242, 242, 242, 1) 100%);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 1) 0%, rgba(242, 242, 242, 1) 100%);
+    border-radius: 2px;
+    padding: 0 5px;
+    border-radius: 15px;
+    width: 48px;
+    height: 24px;
+    color: #124680;
+    top: -24px;
+    left: 50%;
+    margin-left: -20px;
+    text-align: center;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+}
+
+.location-default-marker div.count:after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 4px 4px 0 4px;
+    border-color: rgba(242, 242, 242, 1) transparent transparent transparent;
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    margin-left: -4px;
+}
+
+.dark-mode .location-default-marker div.count .fa-solid,
+.dark-mode .location-default-marker div.count .fa-regular {
+    background: -webkit-linear-gradient(#666, #ccc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <title>ASI - AI - Quản lý khuôn mặt</title>
+    <!-- BEGIN Includes Styles  -->
+    <script src="assets/includes/styles.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <!-- END Includes Styles  -->
+</head>
+
+<body>
+    <script src="assets/js/body_open.js"></script>
+    <!-- BEGIN Site -->
+    <div class="site full-height">
+        <script src="assets/includes/site-sidebar.js"></script>
+        <!-- BEGIN Site Main -->
+        <div class="site-main h-100 d-flex flex-column" id="site-main" data-overlayscrollbars-initialize>
+            <!-- BEGIN Page Header -->
+            <div
+                class="page-header py-2 px-1 flex-shrink-0 mb-auto sticky-top shadow-sm border border-primary border-opacity-10">
+                <div class="container-fluid">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="page-header-start">
+                            <h4 class="text-primary fs-3 lh-1 fw-bold mb-0"></span>Quản lý khuôn mặt</h4>
+                        </div>
+                        <div class="page-header-end">
+                            <button class="btn btn-custom-new btn-primary py-2 ps-4 rounded-2 shadow-sm" onclick="location.href='traffic-face-violation-handling-create.html';
+                                "
+                                style="transform: translateY(0px); transition: all 0.15s ease;"
+                                onmousedown="this.style.transform='translateY(1px)'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.2)'"
+                                onmouseup="this.style.transform='translateY(0px)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.15)'"
+                                onmouseleave="this.style.transform='translateY(0px)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.15)'"><i
+                                    class="fa-solid fa-plus me-2  fs-6"></i>
+                                <span class="d-none d-md-inline-block">Thêm</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Header -->
+            <!-- BEGIN Page Content -->
+            <div class="page-content flex-grow-1 px-1 custom-scroll" data-overlayscrollbars-initialize>
+                <div class="container-fluid h-100 d-flex flex-column">
+                    <div class="flex-grow-1">
+                        <div class="table-responsive h-100">
+                            <table
+                                class="table table-normal table-hover table-borderless table-simple-responsive table-violation-list sticky-first-column sticky-last-column mb-0"
+                                cellspacing="0" cellpading="0">
+                                <thead>
+                                    <tr>
+                                        <th class="py-3"><span class="text-ellipsis">Thông Tin Đối Tượng </span></th>
+                                        <th class="py-3"><span class="text-ellipsis">Ảnh Định Danh </span></th>
+                                        <th class="py-3"><span class="text-ellipsis">Danh Sách</span></th>
+                                        <th class="text-end py-3"><span class="text-ellipsis">Hành động</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="align-middle">
+                                        <td data-label="Thông tin Đối Tượng" class="td-name d-flex align-items-center">
+                                            <div class="w-48px flex-shrink-0 me-3 d-none d-lg-block">
+                                                <div class="media-placeholder w-48px ratio-1-1 rounded-circle flex-shrink-0">
+                                                    <div class="bg d-flex justify-content-center align-items-center rounded-circle">
+                                                        <span class="small opacity-50"><i class="fa-regular fa-user"></i></span>
+                                                    </div>
+                                                    <img src="assets/img/media/nguyenngocanh.jpg" class="w-48px h-48px image rounded-circle object-fit-cover" alt="">
+                                                </div>
+                                            </div>
+                                            <div class="name-person fw-normal fs-6 ">Nguyễn Hoàng Long</div>
+                                        </td>
+                                        <td data-label="Ảnh Định Danh" class="image-person">
+                                            <div class="face-images">
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/vutrian.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/truongquangtrung.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/ava-48.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/ava-48.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                            </div>
+
+                                        </td>
+                                        <td class="" data-label="Danh Sách">Danh sách hợp lệ</td>
+                                        <td class="text-end" data-label="Hành động">
+                                            <button data-bs-target="#modalConfirmDelete" data-bs-toggle="modal"
+                                                class="btn btn-24 btn-outline-danger rounded-circle me-1">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                            <button class="btn btn-24 btn-outline-primary rounded-circle"
+                                                data-bs-target="#modalEditRoad" data-bs-toggle="modal"
+                                                onclick="location.href='traffic-face-violation-handling-edit.html';"
+                                                >
+                                                <i class="fa-solid fa-pen"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="align-middle">
+                                        <td data-label="Thông tin Đối Tượng" class="td-name d-flex align-items-center">
+                                            <div class="w-48px flex-shrink-0 me-3 d-none d-lg-block">
+                                                <div class="media-placeholder w-48px ratio-1-1 rounded-circle flex-shrink-0">
+                                                    <div class="bg d-flex justify-content-center align-items-center rounded-circle">
+                                                        <span class="small opacity-50"><i class="fa-regular fa-user"></i></span>
+                                                    </div>
+                                                    <img src="assets/img/media/truongquangtrung.jpg" class="w-48px h-48px image rounded-circle object-fit-cover" alt="">
+                                                </div>
+                                            </div>
+                                            <div class="name-person fw-normal fs-6 ">Trương Quang Trung</div>
+                                        </td>
+                                        <td data-label="Ảnh Định Danh" class="image-person">
+                                            <div class="face-images">
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/truongquangtrung.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/vutrian.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/ava-48.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/ava-48.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                            </div>
+
+                                        </td>
+                                        <td class="" data-label="Danh Sách">Danh sách hợp lệ</td>
+                                        <td class="text-end" data-label="Hành động">
+                                            <button data-bs-target="#modalConfirmDelete" data-bs-toggle="modal"
+                                                class="btn btn-24 btn-outline-danger rounded-circle me-1">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                            <button class="btn btn-24 btn-outline-primary rounded-circle"
+                                                data-bs-target="#modalEditRoad" data-bs-toggle="modal"
+                                                onclick="location.href='traffic-face-violation-handling-edit.html';"
+                                                >
+                                                <i class="fa-solid fa-pen"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="align-middle">
+                                        <td data-label="Thông tin Đối Tượng" class="td-name d-flex align-items-center">
+                                            <div class="w-48px flex-shrink-0 me-3 d-none d-lg-block">
+                                                <div class="media-placeholder w-48px ratio-1-1 rounded-circle flex-shrink-0">
+                                                    <div class="bg d-flex justify-content-center align-items-center rounded-circle">
+                                                        <span class="small opacity-50"><i class="fa-regular fa-user"></i></span>
+                                                    </div>
+                                                    <img src="assets/img/media/vutrian.jpg" class="w-48px h-48px image rounded-circle object-fit-cover" alt="">
+                                                </div>
+                                            </div>
+                                            <div class="name-person fw-normal fs-6 text-danger">Vũ Trí An</div>
+                                        </td>
+                                        <td data-label="Ảnh Định Danh" class="image-person">
+                                            <div class="face-images">
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/vutrian.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/vutrian.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/vutrian.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                                <div class="placeholders">
+                                                    <img src="assets/img/media/ava-48.jpg" alt="" class="w-48px h-48px object-fit-cover">
+                                                </div>
+                                            </div>
+
+                                        </td>
+                                        <td class="text-danger" data-label="Danh Sách">Danh sách cấm</td>
+                                        <td class="text-end" data-label="Hành động">
+                                            <button data-bs-target="#modalConfirmDelete" data-bs-toggle="modal"
+                                                class="btn btn-24 btn-outline-danger rounded-circle me-1">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                            <button class="btn btn-24 btn-outline-primary rounded-circle"
+                                                data-bs-target="#modalEditRoad" data-bs-toggle="modal"
+                                                onclick="location.href='traffic-face-violation-handling-edit.html';"
+                                                >
+                                                <i class="fa-solid fa-pen"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="page-navigation border-top pt-2 pb-3 flex-shrink-0 mt-auto sticky-bottom">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 text-end text-md-start">
+                                <div
+                                    class="d-flex align-items-center justify-content-end justify-content-md-start mb-2 mb-md-0">
+                                    <select
+                                        class="form-select form-select-sm ms-2 ms-md-0 me-md-2 mw-60px order-2 order-md-1">
+                                        <option value="0">25</option>
+                                    </select>
+                                    <div class="order-1 order-md-2">Hiển thị <strong>0-26</strong> / 320 kết quả</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="pagination pagination-sm mb-0 justify-content-end">
+                                    <li class="page-item disabled">
+                                        <span class="page-link"><i class="fa-regular fa-arrow-left"></i></span>
+                                    </li>
+                                    <li class="page-item"><a class="page-link" href="#">1</a></li>
+                                    <li class="page-item active" aria-current="page">
+                                        <span class="page-link">2</span>
+                                    </li>
+                                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                    <li class="page-item"><span class="px-3">...</span></li>
+                                    <li class="page-item"><a class="page-link" href="#">12</a></li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="#"><i class="fa-regular fa-arrow-right"></i></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Content -->
+        </div>
+        <!-- END Site Main-->
+    </div>
+    <!-- END Site Header -->
+    </div>
+    <!-- END Site -->
+    <!-- BEGIN Filter Offcanvas -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="filterOffCanvas">
+        <div class="offcanvas-header bg-primary p-2">
+            <h6 class="offcanvas-title text-white"><i class="fa-solid fa-filter me-2"></i> <span class="fw-bold">Bộ lọc
+                    danh sách</span></h6>
+            <div class="d-flex align-items-center">
+                <div class="form-check form-switch form-filter-visible" data-bs-toggle="tooltip"
+                    data-bs-placement="left" data-bs-title="Giữ bộ lọc luôn hiện">
+                    <input class="form-check-input" type="checkbox" id="filterVisible">
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div class="h-100 d-flex flex-column">
+                <div class="inner p-2 flex-grow-1 custom-scroll" data-overlayscrollbars-initialize>
+                    <!-- BEGIN Choose Violation Date Time -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Chọn khoảng thời gian</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <div class="input-group input-group-wif">
+                                <input type="text" id="fromDateTime" class="form-control border-end-0" value=""
+                                    placeholder="YYYY/MM/DD H:i">
+                                <span class="input-group-text bg-transparent border-start-0"><i
+                                        class="fa-regular fa-calendar opacity-50"></i></span>
+                            </div>
+                            <div class="text-center text-secondary">
+                                <i class="fa-regular fa-chevron-down"></i>
+                            </div>
+                            <div class="input-group input-group-wif">
+                                <input type="text" id="toDateTime" class="form-control border-end-0" value=""
+                                    placeholder="YYYY/MM/DD H:i">
+                                <span class="input-group-text bg-transparent"><i
+                                        class="fa-regular fa-calendar opacity-50"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END Choose Violation Date Time -->
+                    <!-- BEGIN Choose Violation Location -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Địa điểm</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <select id="filter_location" class="form-select mb-2">
+                                <option value="0">Tất cả địa điểm</option>
+                                <option value="1">Điện Biên Phủ - Hai Bà Trưng</option>
+                                <option value="2">Điện Biên Phủ, Nam Kỳ Khởi Nghĩa</option>
+                                <option value="3">Điện Biên Phủ, Lê Quý Đôn</option>
+                                <option value="4">Điện Biên Phủ, Pasteur</option>
+                                <option value="4">Điện Biên Phủ, Phạm Ngọc Thạch</option>
+                            </select>
+                            <select class="form-select" disabled>
+                                <option value="0">Tất cả các Camera</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- END Choose Violation Location -->
+                    <!-- BEGIN Choose Violation Type -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Loại vi phạm</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" value=""
+                                    onclick="toggleCheckboxs('violation-type')" id="violation-type-all" checked>
+                                <label class="form-check-label" for="violation-type-all">
+                                    Tất cả
+                                </label>
+                            </div>
+                            <hr class="my-1">
+                            <div class="custom-scroll" data-overlayscrollbars-initialize style="max-height: 6rem;">
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-vuotdendo" checked>
+                                    <label class="form-check-label" for="violation-type-vuotdendo">Đi không đúng
+                                        phần/làn/chiều đường quy định</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-1" checked>
+                                    <label class="form-check-label" for="violation-type-1">Tránh/Vượt/Dừng/Đỗ/Đón, trả
+                                        khách không đúng quy định</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-2" checked>
+                                    <label class="form-check-label" for="violation-type-2">Điều khiển xe chạy quá tốc độ
+                                        quy định</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-3" checked>
+                                    <label class="form-check-label" for="violation-type-3">Không chấp hành hiệu lệnh của
+                                        đèn tín hiệu giao thông</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-4" checked>
+                                    <label class="form-check-label" for="violation-type-4">Không đội mũ bảo hiểm cho
+                                        người đi mô tô, xe máy</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-5" checked>
+                                    <label class="form-check-label" for="violation-type-5">Chở quá số người quy
+                                        định</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-6" checked>
+                                    <label class="form-check-label" for="violation-type-6">Đi bộ không đúng phần đường
+                                        quy định</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-7" checked>
+                                    <label class="form-check-label" for="violation-type-7">Đi ngược chiều của đường một
+                                        chiều</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END Choose Violation Type -->
+                    <!-- BEGIN Choose Violation Vehicle-->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Phương tiện</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" value=""
+                                    onclick="toggleCheckboxs('violation-vehicle')" id="vehicle-all">
+                                <label class="form-check-label" for="violation-vehicle-all">
+                                    Tất cả
+                                </label>
+                            </div>
+                            <hr class="my-1">
+                            <div class="custom-scroll" data-overlayscrollbars-initialize style="max-height: 6rem;">
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="v-vehicle" value=""
+                                        id="vehicle-motobike" checked>
+                                    <label
+                                        class="form-check-label d-flex justify-content-between align-items-center pe-2"
+                                        for="vehicle-motobike">
+                                        <span>Xe gắn máy</span>
+                                        <span class="opacity-50"><i class="fa-duotone fa-motorcycle"></i></span>
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="v-vehicle" value=""
+                                        id="vehicle-car" checked>
+                                    <label
+                                        class="form-check-label d-flex justify-content-between align-items-center pe-2"
+                                        for="vehicle-car">
+                                        <span>Xe Ô tô</span>
+                                        <span class="opacity-50"><i class="fa-duotone fa-car-side"></i></span>
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="v-vehicle" value=""
+                                        id="vehicle-truck">
+                                    <label
+                                        class="form-check-label d-flex justify-content-between align-items-center pe-2"
+                                        for="vehicle-truck">
+                                        <span>Xe tải</span>
+                                        <span class="opacity-50"><i class="fa-duotone fa-truck"></i></span>
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="v-vehicle" value=""
+                                        id="vehicle-bus">
+                                    <label
+                                        class="form-check-label d-flex justify-content-between align-items-center pe-2"
+                                        for="vehicle-bus">
+                                        <span>Xe Bus</span>
+                                        <span class="opacity-50"><i class="fa-duotone fa-van-shuttle"></i></span>
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="v-vehicle" value=""
+                                        id="vehicle-taxi">
+                                    <label
+                                        class="form-check-label d-flex justify-content-between align-items-center pe-2"
+                                        for="vehicle-taxi">
+                                        <span>Xe Dịch vụ</span>
+                                        <span class="opacity-50"><i class="fa-duotone fa-taxi"></i></span>
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="v-vehicle" value=""
+                                        id="vehicle-bicycle">
+                                    <label
+                                        class="form-check-label d-flex justify-content-between align-items-center pe-2"
+                                        for="vehicle-bicycle">
+                                        <span>Xe đạp</span>
+                                        <span class="opacity-50"><i class="fa-duotone fa-bicycle"></i></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END Choose Violation Vehicle -->
+                    <!-- BEGIN Choose Violation Status -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Trạng thái</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" value=""
+                                    onclick="toggleCheckboxs('violation-status')" id="status-all">
+                                <label class="form-check-label" for="violation-status-all">
+                                    Tất cả
+                                </label>
+                            </div>
+                            <hr class="my-1">
+                            <div class="custom-scroll" data-overlayscrollbars-initialize style="max-height: 6rem;">
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-status" value=""
+                                        id="status-inprocess" checked>
+                                    <label class="form-check-label" for="status-inprocess">
+                                        Đang xử lý
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-status" value=""
+                                        id="status-sent">
+                                    <label class="form-check-label" for="vehicle-sent">
+                                        Đã gửi biên bản
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-status" value=""
+                                        id="status-done">
+                                    <label class="form-check-label" for="status-done">
+                                        Xử lý hoàn tất
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END Choose Violation Status -->
+                </div>
+                <div class="mt-auto flex-shrink-0">
+                    <button id="btn-filter-reset" class="btn btn-none w-100 text-secondary rounded-0"><i
+                            class="fa-regular fa-arrows-rotate me-2"></i><span>Trở về mặc định</span></button>
+                    <button id="btn-filter-save" class="btn btn-primary-light w-100 py-3 rounded-0"
+                        data-bs-dismiss="offcanvas" aria-label="Close"><span class="text-primary fw-bold">Lưu bộ
+                            lọc</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END Filter Offcanvas -->
+    <!-- BEGIN Inlucde JS -->
+    <script src="assets/includes/plugins.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- END Inlucde JS -->
+    <!-- BEGIN Only for this page  -->
+    <script>
+        //Menu Active
+        document.querySelector('.item-management-face > .nav-link').classList.add("active");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            flatpickr("#fromDateTime", {
+                enableTime: true,
+                dateFormat: "Y/m/d H:i",
+                locale: "vn"
+            });
+            flatpickr("#toDateTime", {
+                enableTime: true,
+                dateFormat: "Y/m/d H:i",
+                locale: "vn"
+            });
+        });
+        //Nice Select
+        NiceSelect.bind(document.getElementById("filter_location"), {
+            searchable: true,
+            placeholder: 'Tất cả địa điểm',
+            searchtext: 'Tìm kiếm',
+            selectedtext: ''
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <title>AsiTraffic - Lịch sử bảo vệ rời khỏi vị trí</title>
+    <!-- BEGIN Includes Styles  -->
+    <script src="assets/includes/styles.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <!-- END Includes Styles  -->
+</head>
+
+<body>
+    <script src="assets/js/body_open.js"></script>
+    <!-- BEGIN Site -->
+    <div class="site full-height">
+        <script src="assets/includes/site-sidebar.js"></script>
+        <!-- BEGIN Site Main -->
+        <div class="site-main h-100 d-flex flex-column" id="site-main" data-overlayscrollbars-initialize>
+            <!-- BEGIN Page Header -->
+            <div class="page-header py-2 px-1 flex-shrink-0 mb-auto sticky-top shadow-sm border border-primary border-opacity-10">
+                <div class="container-fluid">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="page-header-start">
+                            <h4 class="text-primary fs-3 lh-1 fw-bold mb-0"></span>Lịch sử rời vị trí</h4>
+                        </div>
+                        <div class="page-header-end">
+                            <div class="input-group input-group-sm shadow-sm" style="max-width: 220px;">
+                                <span class="input-group-text bg-light border-primary border-opacity-25 px-3">
+                                    <i class="fa-regular fa-calendar-days text-primary fs-4"></i>
+                                </span>
+                                <input type="text" id="date"
+                                class="form-control flatpickr-input flex-grow-1 rounded-0 btn-filter-toggle text-decoration-underline border-primary border-opacity-25 fs-6 fw-medium py-2 px-3 bg-white" value=""
+                                placeholder="Lọc theo thời gian" readonly="readonly">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Header -->
+            <!-- BEGIN Page Content -->
+            <div class="page-content flex-grow-1 px-1 custom-scroll" data-overlayscrollbars-initialize>
+                <div class="container-fluid h-100 d-flex flex-column">
+                    <div class="flex-grow-1">
+                        <div class="table-responsive h-100">
+                            <table
+                                class="table table-history table-normal table-hover table-borderless table-simple-responsive sticky-first-column sticky-last-column mb-0"
+                                cellspacing="0" cellpading="0">
+                                <thead>
+                                    <tr class="align-bottom">
+                                        <th class="py-3 col-image"><span class="text-ellipsis">Hình ảnh</span></th>
+                                        <th class="py-3 col-violation"><span class="text-ellipsis">Vi phạm</span></th>
+                                        <th class="py-3 col-camera"><span class="text-ellipsis">Camera</span></th>
+                                        <th class="py-3 col-time"><span class="text-ellipsis">Thời gian</span></th>
+                                        <th width="120" class="py-3 text-end col-action"><span class="text-ellipsis">Hành động</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="align-middle">
+                                        <td data-label="Hình ảnh" class="col-image">
+                                            <div class="media-placeholder">
+                                                <div class="bg d-flex justify-content-center align-items-center">
+                                                    <span class="small opacity-50">Đang tải ảnh</span>
+                                                </div>
+                                                <img src="./assets/img/temp/2_1_71A07741_1606291085.9127822_67738.jpg" class="image" alt="02323">
+                                                <div class="media-inner p-1 d-flex justify-content-end align-items-end z-100">
+                                                    <a href="./assets/img/temp/2_1_71A07741_1606291085.9127822_67738.jpg" data-toggle="lightbox" class="text-white"><i class="fa-regular fa-magnifying-glass-plus"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td data-label="Vi phạm" class="col-violation">
+                                            <div class="item-content flex-grow-1">
+                                                <div class="d-flex align-items-center flex-wrap justify-content-end justify-content-lg-start text-violation-primary-history">
+                                                    <span class="badge text-primary bg-light-primary border border-primary me-xl-1 text-truncate me-1 mt-2 mt-md-0" style="max-width: 130px;">Vùng 1</span>
+                                                    <strong class="mb-1 mt-2 mt-md-0">Bảo vệ rời vị trí</strong>
+                                                </div>
+                                                <div class="small opacity-50">
+                                                    ID: 01283</div>
+                                            </div>
+                                        </td>
+                                        <td data-label="Camera" class="col-camera" style="min-width: 100px;">
+                                            <h6 class="mb-1 text-violation-history">Camera bảo vệ</h6>
+                                        </td>
+                                        <td data-label="Thời gian" class="col-time">
+                                            <div class="detail-violation-history">
+                                                8:30 &minus; 9:00
+                                                <span class="text-primary fw-semibold">(30')</span>
+                                            </div>
+                                        </td>
+                                        <td data-label="Hành động" class="text-end pe-3 col-action">
+                                            <button data-bs-target="#modalConfirmDelete" data-bs-toggle="modal"
+                                                class="btn btn-24 btn-outline-danger rounded-circle me-1">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr class="align-middle">
+                                        <td data-label="Hình ảnh" class="col-image">
+                                            <div class="media-placeholder">
+                                                <div class="bg d-flex justify-content-center align-items-center">
+                                                    <span class="small opacity-50">Đang tải ảnh</span>
+                                                </div>
+                                                <img src="./assets/img/temp/2_1_71A07741_1606291085.9127822_67738.jpg" class="image" alt="02323">
+                                                <div class="media-inner p-1 d-flex justify-content-end align-items-end z-100">
+                                                    <a href="./assets/img/temp/2_1_71A07741_1606291085.9127822_67738.jpg" data-toggle="lightbox" class="text-white"><i class="fa-regular fa-magnifying-glass-plus"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td data-label="Vi phạm" class="col-violation">
+                                            <div class="item-content flex-grow-1">
+                                                <div class="d-flex align-items-center flex-wrap justify-content-end justify-content-lg-start text-violation-primary-history">
+                                                    <span class="badge text-primary bg-light-primary border border-primary me-xl-1 text-truncate me-1 mt-2 mt-md-0" style="max-width: 130px;">Vùng 2</span>
+                                                    <strong class="mb-1 mt-2 mt-md-0">Bảo vệ rời vị trí</strong>
+                                                </div>
+                                                <div class="small opacity-50">
+                                                    ID: 01283</div>
+                                            </div>
+                                        </td>
+                                        <td data-label="Camera" class="col-camera" style="min-width: 100px;">
+                                            <h6 class="mb-1 text-violation-history">Camera bảo vệ</h6>
+                                        </td>
+                                        <td data-label="Thời gian" class="col-time">
+                                            <div class="detail-violation-history">
+                                                8:30 &minus; 9:00
+                                                <span class="text-primary fw-semibold">(30')</span>
+                                            </div>
+                                        </td>
+                                        <td data-label="Hành động" class="text-end pe-3 col-action">
+                                            <button data-bs-target="#modalConfirmDelete" data-bs-toggle="modal"
+                                                class="btn btn-24 btn-outline-danger rounded-circle me-1">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="page-navigation border-top pt-2 pb-3 flex-shrink-0 mt-auto sticky-bottom">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 text-end text-md-start">
+                                <div
+                                    class="d-flex align-items-center justify-content-end justify-content-md-start mb-2 mb-md-0">
+                                    <select
+                                        class="form-select form-select-sm ms-2 ms-md-0 me-md-2 mw-60px order-2 order-md-1">
+                                        <option value="0">25</option>
+                                    </select>
+                                    <div class="order-1 order-md-2">Hiển thị <strong>0-26</strong> / 320 kết quả</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="pagination pagination-sm mb-0 justify-content-end">
+                                    <li class="page-item disabled">
+                                        <span class="page-link"><i class="fa-regular fa-arrow-left"></i></span>
+                                    </li>
+                                    <li class="page-item"><a class="page-link" href="#">1</a></li>
+                                    <li class="page-item active" aria-current="page">
+                                        <span class="page-link">2</span>
+                                    </li>
+                                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                    <li class="page-item"><span class="px-3">...</span></li>
+                                    <li class="page-item"><a class="page-link" href="#">12</a></li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="#"><i class="fa-regular fa-arrow-right"></i></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Content -->
+        </div>
+        <!-- END Site Main-->
+    </div>
+    <!-- END Site -->
+    <!-- BEGIN Filter Offcanvas -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="filterOffCanvas">
+        <div class="offcanvas-header bg-primary p-2">
+            <h6 class="offcanvas-title text-white"><i class="fa-solid fa-filter me-2"></i> <span class="fw-bold">Bộ lọc
+                    danh sách</span></h6>
+            <div class="d-flex align-items-center">
+                <div class="form-check form-switch form-filter-visible" data-bs-toggle="tooltip"
+                    data-bs-placement="left" data-bs-title="Giữ bộ lọc luôn hiện">
+                    <input class="form-check-input" type="checkbox" id="filterVisible">
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div class="h-100 d-flex flex-column">
+                <div class="inner p-2 flex-grow-1 custom-scroll" data-overlayscrollbars-initialize>
+                    <!-- BEGIN Choose Location -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Khu vực</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <select class="form-select mb-2">
+                                <option value="0">Tất cả Thành phố</option>
+                            </select>
+                            <select class="form-select mb-2">
+                                <option value="0">Quận/Huyện</option>
+                            </select>
+                            <select class="form-select">
+                                <option value="0">Phường Xã</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- END Choose Choose Location -->
+                    <!-- BEGIN Choose Status -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Trạng thái</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <select class="form-select">
+                                <option value="0">Đang hoạt động</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- END Choose Status -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Loại Camera</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" value=""
+                                    onclick="toggleCheckboxs('camera-type')" id="camera-type-all" checked>
+                                <label class="form-check-label" for="camera-type-all">
+                                    Tất cả
+                                </label>
+                            </div>
+                            <hr class="my-1">
+                            <div class="custom-scroll" style="max-height:20rem" data-overlayscrollbars-initialize>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="camera-type" value=""
+                                        id="camera-traffic" checked>
+                                    <label class="form-check-label" for="camera-traffic">
+                                        Camera Giao thông
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="camera-type" value=""
+                                        id="camera-security" checked>
+                                    <label class="form-check-label" for="vehicle-security">
+                                        Camera An Ninh
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="camera-type" value=""
+                                        id="camera-sp" checked>
+                                    <label class="form-check-label" for="camera-sp">
+                                        Camera tốc độ
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="camera-type" value=""
+                                        id="camera-xhh" checked>
+                                    <label class="form-check-label" for="camera-xhh">
+                                        Camera xã hội hoá
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-auto flex-shrink-0">
+                    <button id="btn-filter-reset" class="btn btn-none w-100 text-secondary rounded-0"><i
+                            class="fa-regular fa-arrows-rotate me-2"></i><span>Trở về mặc định</span></button>
+                    <button id="btn-filter-save" class="btn btn-primary-light w-100 py-3 rounded-0"
+                        data-bs-dismiss="offcanvas" aria-label="Close"><span class="text-primary fw-bold">Lưu bộ
+                            lọc</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END Filter Offcanvas -->
+    <!-- Modal Confirm Delete -->
+    <div class="modal" id="modalConfirmDelete" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby=""
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p class="text-center text-primary fs-1 mb-2"><i class="fa-duotone fa-trash-can-clock"></i></p>
+                    <p class="text-center">Bạn có chắc về việc xoá camera <strong>PTZ - X</strong> không? Việc xoá
+                        camera có thể mọi dữ liệu đi kèm sẽ bị mất, trong trường hợp đó bạn có thể <strong>Dừng hoạt
+                            động</strong> của Camera đó.</p>
+                    <div class="text-center">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                            aria-label="Close">Bỏ qua</button> <button id="btn-delete" type="button"
+                            class="btn btn-danger text-white">Xác nhận xoá</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Confirm Delete -->
+    <!-- BEGIN Inlucde JS -->
+    <script src="assets/includes/plugins.js"></script>
+    <script src="assets/js/main.js"></script>
+    <!-- END Inlucde JS -->
+    <!-- BEGIN Only for this page  -->
+    <script>
+        document.querySelector('.item-security-tracker > .nav-link').classList.add("active");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            flatpickr("#date", {
+                dateFormat: "Y/m/d H:i",
+                locale: "vn",
+                enableTime: true
+                // mode: "range",
+            });
+
+        });
+    </script>
+</body>
+
+</html>

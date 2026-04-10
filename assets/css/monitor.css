@@ -1,0 +1,298 @@
+.eclock .el-day,
+.eclock .el-date {
+  text-transform: capitalize;
+  line-height: 1rem;
+}
+
+/* Mansory */
+.grid {
+  position: relative;
+  overflow: hidden;
+}
+
+.grid-item {
+  width: 260px;
+}
+
+/* Card */
+.card .card-header .card-title {
+  font-size: 0.875rem;
+  line-height: 1rem;
+  padding-left: 1.5rem;
+  background: url(../img/monitoring/icon-folder-16x16.png) 0 0 no-repeat;
+  background-size: 16px 16px;
+}
+
+.card-device-camera .card-header .card-title {
+  background: url(../img/monitoring/icon-cctv-24x24.png) 0 0 no-repeat;
+  background-size: 16px 16px;
+}
+
+.card-device-server .card-header .card-title {
+  background: url(../img/monitoring/icon-server-32x32.png) 0 0 no-repeat;
+  background-size: 16px 16px;
+}
+
+.card-device-service .card-header .card-title {
+  background: url(../img/monitoring/icon-plugin-24x24.png) 0 0 no-repeat;
+  background-size: 16px 16px;
+}
+
+.card-device-network .card-header .card-title {
+  background: url(../img/monitoring/icon-signal-16x16.png) 0 0 no-repeat;
+  background-size: 16px 16px;
+}
+
+a[data-bs-toggle=collapse] {
+  padding-right: 1.25rem;
+  position: relative;
+  display: block;
+}
+
+a[data-bs-toggle=collapse]:after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 5px 5px 5px;
+  border-color: transparent transparent rgba(0, 0, 0, 0.3) transparent;
+  position: absolute;
+  right: 0.125rem;
+  top: 0.35rem;
+}
+
+a.collapsed[data-bs-toggle=collapse]:after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 5px 0 5px;
+  border-color: rgba(0, 0, 0, 0.5) transparent transparent transparent;
+  position: absolute;
+  right: 0.125rem;
+  top: 0.35rem;
+}
+
+a.collapsed,
+a.collapsed:hover {
+  color: #F2C94C;
+}
+
+.total-count {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+  display: inline-block;
+  padding: 0 2px;
+  margin-left: 3px;
+  color: #000;
+  line-height: 0.75rem;
+  font-size: 0.675rem;
+}
+
+a.collapsed .total-count {
+  background-color: #F2C94C;
+}
+
+/* Remove Anitaion for Collapsing */
+.collapsing {
+  transition: none;
+  display: none;
+}
+
+/* Filter */
+.btn-filter-group {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.btn-filter-group .btn-filter {
+  color: rgba(0, 0, 0, 0.75);
+  padding: 0.125rem 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.btn-filter-group .btn-filter.active,
+.btn-filter-group .btn-filter:focus {
+  color: rgb(0, 0, 0);
+}
+
+/* Devices */
+.device-list {
+  padding: 0;
+  margin: 0 0 0.5rem 0;
+  list-style: none;
+}
+
+.device-item {
+  padding: 0.25rem 0.5rem;
+  margin: 0;
+}
+
+.device-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.device-item .item-title {
+  padding-left: 1.5rem;
+  padding-right: 1.25rem;
+  position: relative;
+  line-height: 1.25rem;
+}
+
+.device-item .item-title .count {
+  display: inline-block;
+  position: relative;
+  margin-right: 0.25rem;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.device-item .item-title .count:after {
+  content: ".";
+}
+
+.device-item .item-title .status {
+  width: 0.55rem;
+  height: 0.55rem;
+  display: inline-flex;
+  border-radius: 50%;
+  background-color: #1CBC60;
+  background: radial-gradient(circle at 65% 15%, #90f7bc 1px, aqua 3%, #1CBC60 60%, aqua 100%);
+  animation: rotation 2s infinite ease-in-out;
+  overflow: hidden;
+  font-size: 0;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+  left: 0.25rem;
+  top: 0.4rem;
+  position: absolute;
+}
+
+@keyframes rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(359deg);
+  }
+}
+.device-item .item-title .btn {
+  width: 12px;
+  height: 12px;
+  position: absolute;
+  top: 0.25rem;
+  right: 0.125rem;
+  padding: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.device-item .item-title .btn:focus,
+.device-item .item-title .btn:active {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.device-item .item-title .btn.btn-infomation {
+  opacity: 0.35;
+}
+
+.device-item .item-title .btn.btn-infomation:before {
+  content: "\f05a";
+  font-family: "Font Awesome 6 Pro";
+}
+
+.device-item .item-title .btn.btn-infomation:hover {
+  opacity: 1;
+}
+
+.device-item.disconected .item-title {
+  color: red;
+}
+
+.device-item.disconected .item-title .status {
+  animation: blink-animation 1s steps(5, start) infinite;
+  -webkit-animation: blink-animation 1s steps(5, start) infinite;
+  background-color: red;
+  background: radial-gradient(circle at 65% 15%, rgb(255, 179, 166) 1px, red 3%, tomato 60%, red 100%);
+}
+
+.device-item.disconected .item-title .count {
+  color: red;
+}
+
+.device-item .item-content {
+  height: 0;
+  width: 0;
+  opacity: 0;
+}
+
+.device-item.disconected .item-title .btn.btn-infomation {
+  opacity: 1 !important;
+}
+
+.device-item.disconected .item-title .btn.btn-infomation:before {
+  color: #FF0000;
+}
+
+@keyframes blink-animation {
+  to {
+    visibility: hidden;
+  }
+}
+.device-item.device-item-server .item-title {
+  padding-right: 3rem;
+}
+
+.device-item.device-item-server .item-title .system-led {
+  display: inline-flex;
+  align-items: center;
+  position: absolute;
+  right: 1.25rem;
+  top: 8px;
+}
+
+.device-item.device-item-server .item-title .system-led .led {
+  width: 4px;
+  height: 3px;
+  display: inline-flex;
+  background-color: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  font-size: 0;
+  margin: 0 1px;
+  border-radius: 2px;
+}
+
+/* popover-body */
+.popover-body {
+  padding: 0.5rem;
+}
+
+/* -------------------
+Dark mode
+ --------------------*/
+.dark-mode .btn-filter-group {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.dark-mode .btn-filter-group .btn-filter {
+  color: rgba(255, 255, 255, 0.5);
+}
+.dark-mode .btn-filter-group .btn-filter.active {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+.dark-mode a[data-bs-toggle=collapse]:after {
+  border-color: transparent transparent rgba(255, 255, 255, 0.3) transparent;
+}
+.dark-mode a.collapsed[data-bs-toggle=collapse]:after {
+  border-color: rgba(255, 255, 255, 0.5) transparent transparent transparent;
+}
+.dark-mode .device-item .item-title .btn.btn-infomation {
+  color: #fff;
+}
+.dark-mode .device-item .item-title .count {
+  color: rgba(255, 255, 255, 0.5);
+}
+.dark-mode .device-item.device-item-server .item-title .system-led .led {
+  background-color: rgba(255, 255, 255, 0.5);
+}/*# sourceMappingURL=monitor.css.map */

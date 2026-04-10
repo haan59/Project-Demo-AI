@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Camera 16:x + Danh sách luôn hiển thị</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ==== THAM SỐ MẶC ĐỊNH ==== */
+    :root{
+      /* khoảng cách hai bên ~200px, nhưng co lại nếu màn quá hẹp */
+      --gap: clamp(16px, 200px, 200px);
+
+      /* tỉ lệ mặc định 16:9 */
+      --arr: 16 / 9;   /* aspect-ratio token */
+      --arw: 1.7778;   /* số thực = 16/9, dùng cho calc width theo chiều dọc */
+
+      /* chiều cao tối thiểu danh sách: luôn còn chỗ nhìn thấy */
+      --list-min: clamp(160px, 28vh, 260px);
+    }
+
+    /* ↓ viewport thấp hơn → video “lùn” dần để nhường chỗ cho list */
+    @media (max-height: 900px){
+      :root{ --arr: 16 / 8; --arw: 2;          --list-min: clamp(150px, 26vh, 240px); }
+    }
+    @media (max-height: 720px){
+      :root{ --arr: 16 / 7; --arw: 2.2857;     --list-min: clamp(140px, 24vh, 220px); }
+    }
+    @media (max-height: 620px){
+      :root{ --arr: 16 / 6; --arw: 2.6667;     --list-min: clamp(130px, 22vh, 200px); }
+    }
+
+    html, body { height: 100%; margin: 0; }
+
+    /* ==== LAYOUT DẠNG GRID: HÀNG TRÊN (AUTO) + HÀNG DƯỚI (MINMAX) ==== */
+    .app{
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto minmax(var(--list-min), 1fr);
+      background: #000; /* nền tối cho vùng camera */
+    }
+
+    /* HÀNG TRÊN: khung đặt video, căn giữa và cách 2 bên ~200px */
+    .stage{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-inline: var(--gap);
+      min-height: 0; /* tránh overflow tính toán của flex/grid */
+    }
+
+    /* HỘP VIDEO – giữ 16:x và bị KHÓA bởi cả chiều ngang lẫn chiều dọc:
+       - width không vượt (viewport trừ 2*gap)
+       - width cũng không vượt ( (100vh - listMin) * ratio )
+       -> vì height = width / ratio ⇒ height <= (100vh - listMin) đảm bảo list luôn còn chỗ */
+    .video-box{
+      aspect-ratio: var(--arr);
+      width: min(
+        calc(100vw - 2 * var(--gap)),
+        calc( (100vh - var(--list-min)) * var(--arw) )
+      );
+      max-width: calc(100vw - 2 * var(--gap));
+      border-radius: .75rem;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 6px 24px rgba(0,0,0,.35);
+    }
+    .video-box > video{
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover; /* lấp kín khung, không méo */
+    }
+
+    /* HÀNG DƯỚI: danh sách – luôn còn chỗ trong viewport, cuộn riêng nếu dài */
+    .list{
+      background: #f8f9fa;
+      border-top: 1px solid #dee2e6;
+      
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Hàng trên: Video luôn giữa, cách hai bên ~200px, giữ tỷ lệ 16:x -->
+    <div class="stage">
+      <div class="video-box">
+        <video autoplay muted playsinline>
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          Trình duyệt không hỗ trợ video.
+        </video>
+      </div>
+    </div>
+
+    <!-- Hàng dưới: Danh sách luôn hiển thị trong viewport -->
+    <div class="list">
+      <h6 class="mb-2">Danh sách nhận dạng</h6>
+      <ul class="nav d-flex flex-nowrap">
+        <li class="nav-link">Người 1</li>
+        <li class="nav-link">Người 2</li>
+        <li class="nav-link">Người 3</li>
+        <li class="nav-link">Người 4</li>
+        <li class="nav-link">Người 5</li>
+        <li class="nav-link">Người 6</li>
+        <li class="nav-link">Người 7</li>
+        <li class="nav-link">Người 8</li>
+        <li class="nav-link">Người 9</li>
+        <li class="nav-link">Người 10</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

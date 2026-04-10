@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <title>ASI - AI - Sửa Camera</title>
+    <!-- BEGIN Includes Styles  -->
+    <script src="assets/includes/styles.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <!-- END Includes Styles  -->
+</head>
+
+<body>
+    <script src="assets/js/body_open.js"></script>
+    <!-- BEGIN Site -->
+    <div class="site full-height">
+        <script src="assets/includes/site-sidebar.js"></script>
+        <!-- BEGIN Site Main -->
+        <div class="site-main h-100 d-flex flex-column" id="site-main" data-overlayscrollbars-initialize>
+            <!-- BEGIN Page Header -->
+            <div
+                    class="page-header py-3 px-1 flex-shrink-0 mb-auto sticky-top shadow-sm border border-primary border-opacity-10" style="min-height: 57px;">
+                    <div class="container-fluid">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="page-header-start">
+                                <h4 class="text-primary fs-3 lh-1 fw-bold mb-0"></span>Sửa camera</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <!-- END Page Header -->
+            <!-- BEGIN Page Content -->
+            <div class="page-content flex-grow-1 px-1 custom-scroll" data-overlayscrollbars-initialize>
+                <div class="container-fluid h-100 d-flex flex-column">
+
+                    <div class="flex-grow-1">
+                        <div class="row h-100 g-3 align-items-stretch mb-3 mt-1">
+                            <div class="col-lg-4 order-2 order-lg-1">
+                                <div class="card card-primary shadow-sm h-100">
+                                    <div class="card-header border-bottom-0">
+                                        <h6 class="card-title text-primary fw-bold mb-0 py-1">Sửa Camera</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-4">
+                                            <h6 class="c-title text-uppercase text-primary fw-bold mb-2">Thông tin
+                                                Camera</h6>
+                                            <div class="input-group-wlb mb-2">
+                                                <label class="small opacity-50">Tên Camera</label>
+                                                <div class="input-wrap d-flex">
+                                                    <input type="text" class="form-control border-end-0 flex-grow-1"
+                                                        value="AVIS-47" placeholder="Nhập tên Camera">
+                                                    <span class="input-group-text border-0 px-0 bg-transparent"><i
+                                                            class="fa-regular fa-camera-cctv opacity-50"></i></span>
+                                                </div>
+                                            </div>
+                                            <div class="input-group-wlb mb-2">
+                                                <label class="small opacity-50">Mã Camera</label>
+                                                <div class="input-wrap d-flex">
+                                                    <input type="text" class="form-control border-end-0 flex-grow-1"
+                                                        value="aa801572-e8a7-4623-937e-49cf3d17af26"
+                                                        placeholder="Nhập mã Camera">
+                                                    <span class="input-group-text border-0 px-0 bg-transparent"><i
+                                                            class="fa-regular fa-qrcode opacity-50"></i></span>
+                                                </div>
+                                            </div>
+                                            <div class="input-group-wlb mb-2">
+                                                <label class="small opacity-50">Loại Camera</label>
+                                                <div class="input-wrap">
+                                                    <select class="form-select">
+                                                        <option value="0">AVIS - 1080P</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="input-group-wlb mb-2">
+                                                <label class="small opacity-50">Link Camera</label>
+                                                <div class="input-wrap d-flex">
+                                                    <input type="text" class="form-control border-end-0 flex-grow-1"
+                                                        value="rtsp://onvif:onvif@10.0.5.113:554/live/aa801572-e8a7-4623-937e-49cf3d17af26"
+                                                        placeholder="rtsp://">
+                                                    <span class="input-group-text border-0 px-0 bg-transparent"><i
+                                                            class="fa-regular fa-link opacity-50"></i></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <label class="small opacity-50">Trạng thái</label>
+                                            <div class="form-check form-switch form-check-reverse">
+                                                <label class="form-check-label" for="status">Hoạt động</label>
+                                                <input class="form-check-input" type="checkbox" role="switch"
+                                                    id="status" checked>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer border-top-0 bg-transparent">
+                                        <div class="d-flex align-items justify-content-between border-top py-2">
+                                            <button class="btn btn-outline-secondary"
+                                                data-bs-target="#modalConfirmDelete" data-bs-toggle="modal">Xoá</button>
+                                            <button class="btn btn-success text-white px-4">Cập nhật</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Content -->
+        </div>
+        <!-- END Site Main-->
+    </div>
+    <!-- END Site Header -->
+    </div>
+    <!-- END Site -->
+    <!-- Modal Confirm Delete -->
+    <div class="modal" id="modalConfirmDelete" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby=""
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p class="text-center text-primary fs-1 mb-2"><i class="fa-duotone fa-trash-can-clock"></i></p>
+                    <p class="text-center">Bạn có chắc về việc xoá camera <strong>PTZ 47</strong> không? Việc xoá camera
+                        có thể mọi dữ liệu đi kèm sẽ bị mất, trong trường hợp đó bạn có thể <strong>Dừng hoạt
+                            động</strong> của camera.</p>
+                    <div class="text-center">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                            aria-label="Close">Bỏ qua</button> <button type="button"
+                            class="btn btn-danger text-white">Xác nhận xoá</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Confirm Delete -->
+    <!-- Modal Confirm Delete -->
+    <div class="modal" id="modalConfirmDeleteConfig" data-bs-backdrop="static" tabindex="-1" role="dialog"
+        aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p class="text-center text-primary fs-1 mb-2"><i class="fa-duotone fa-trash-can-clock"></i></p>
+                    <p class="text-center">Bạn có chắc về việc xoá <strong>Tên cấu hình</strong> không?</p>
+                    <div class="text-center">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                            aria-label="Close">Bỏ qua</button> <button type="button"
+                            class="btn btn-danger text-white">Xác nhận xoá</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Confirm Delete -->
+    <!-- Modal LandSeting  -->
+    <div class="modal" id="modalLandSetting" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby=""
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable" role="document">
+            <div class="modal-content">
+                <div class="modal-header py-2 bg-light-primary border-bottom-0">
+                    <h6 class="modal-title text-primary fs-5 fw-bold">[Thêm mới/Sửa] Cấu hình tuyến đường</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <h6 class="c-title text-uppercase text-primary fw-bold mb-2">Cấu hình chung</h6>
+                        <div class="row g-2">
+                            <div class="col-xl-4 col-lg-6">
+                                <div class="input-group-wlb mb-2">
+                                    <label class="small opacity-50">URL Image</label>
+                                    <div class="input-wrap">
+                                        <input type="text" class="form-control" value="" placeholder="[]">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                                <div class="input-group-wlb mb-2">
+                                    <label class="small opacity-50">Phân loại</label>
+                                    <div class="input-wrap">
+                                        <select class="form-select">
+                                            <option value="0">Tất cả phương tiện</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                                <div class="input-group-wlb mb-2">
+                                    <label class="small opacity-50">Hướng di chuyển</label>
+                                    <div class="input-wrap">
+                                        <select class="form-select">
+                                            <option value="0">Out</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="c-title text-uppercase text-primary fw-bold mb-2">Cấu hình vùng</h6>
+                        <div class="media-placeholder">
+                            <div class="bg"></div>
+                            <img src="assets/img/temp/2_1_71A07741_1606291085.9127822_67738.jpg"
+                                class="image object-fit-cover" alt="">
+                        </div>
+                        <div
+                            class="bg-primary d-flex justify-content-between align-items-center text-white small py-2 px-3">
+                            <div>Đang cấu hình cho "<strong>Đối tượng</strong>"</div>
+                            <div><a href="#" class="text-white text-decoration-underline">Kết thúc</a></div>
+                        </div>
+                        <div class="w-100 px-1 py-2 bg-light-primary custom-scroll border border-top-0 pb-2">
+                            <div class="config-list d-flex flex-nowrap">
+                                <div class="config-item flex-shrink-0 flex-grow-1 px-1">
+                                    <div class="input-group-wlb">
+                                        <label class="small opacity-50">Đối tượng</label>
+                                        <div class="input-wrap d-flex">
+                                            <input type="text" class="form-control border-end-0 flex-grow-1" value=""
+                                                placeholder="[]">
+                                            <button class="btn btn-reset border-0 px-0 bg-transparent"><i
+                                                    class="fa-regular fa-close opacity-50"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="config-item flex-shrink-0 flex-grow-1 px-1">
+                                    <div class="input-group-wlb">
+                                        <label class="small opacity-50">Lỗi đèn đỏ</label>
+                                        <div class="input-wrap d-flex">
+                                            <input type="text" class="form-control border-end-0 flex-grow-1" value=""
+                                                placeholder="[]">
+                                            <button class="btn btn-reset border-0 px-0 bg-transparent"><i
+                                                    class="fa-regular fa-close opacity-50"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="config-item flex-shrink-0 flex-grow-1 px-1">
+                                    <div class="input-group-wlb">
+                                        <label class="small opacity-50">Sang đường</label>
+                                        <div class="input-wrap d-flex">
+                                            <input type="text" class="form-control border-end-0 flex-grow-1" value=""
+                                                placeholder="[]">
+                                            <button class="btn btn-reset border-0 px-0 bg-transparent"><i
+                                                    class="fa-regular fa-close opacity-50"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="config-item flex-shrink-0 flex-grow-1 px-1">
+                                    <div class="input-group-wlb">
+                                        <label class="small opacity-50">Lỗi ngang</label>
+                                        <div class="input-wrap d-flex">
+                                            <input type="text" class="form-control border-end-0 flex-grow-1" value=""
+                                                placeholder="[]">
+                                            <button class="btn btn-reset border-0 px-0 bg-transparent"><i
+                                                    class="fa-regular fa-close opacity-50"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="config-item flex-shrink-0 flex-grow-1 px-1">
+                                    <div class="input-group-wlb">
+                                        <label class="small opacity-50">Lỗi dọc</label>
+                                        <div class="input-wrap d-flex">
+                                            <input type="text" class="form-control border-end-0 flex-grow-1" value=""
+                                                placeholder="[]">
+                                            <button class="btn btn-reset border-0 px-0 bg-transparent"><i
+                                                    class="fa-regular fa-close opacity-50"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>&nbsp;</div>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="c-title text-uppercase text-primary fw-bold mb-2">Giới hạn lỗi</h6>
+                        <div class="row g-2">
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                                <div class="input-group-wlb">
+                                    <label class="small opacity-50">Tốc độ cho phép</label>
+                                    <div class="input-wrap d-flex">
+                                        <input type="text" class="form-control border-end-0 flex-grow-1" value="50"
+                                            placeholder="">
+                                        <span class="input-group-text border-0 px-0 bg-transparent"><span
+                                                class="opacity-50">km/h</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                                <div class="input-group-wlb">
+                                    <label class="small opacity-50">Khoảng cách bắt lỗi</label>
+                                    <div class="input-wrap d-flex">
+                                        <input type="text" class="form-control border-end-0 flex-grow-1" value="5"
+                                            placeholder="">
+                                        <span class="input-group-text border-0 px-0 bg-transparent"><span
+                                                class="opacity-50">m</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                                <div class="input-group-wlb">
+                                    <label class="small opacity-50">Thời gian kiểm tra dừng</label>
+                                    <div class="input-wrap d-flex">
+                                        <input type="text" class="form-control border-end-0 flex-grow-1" value="30"
+                                            placeholder="">
+                                        <span class="input-group-text border-0 px-0 bg-transparent"><span
+                                                class="opacity-50">giây</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                                <div class="input-group-wlb">
+                                    <label class="small opacity-50">Thời gian bắt lỗi dừng</label>
+                                    <div class="input-wrap d-flex">
+                                        <input type="text" class="form-control border-end-0 flex-grow-1" value="30"
+                                            placeholder="">
+                                        <span class="input-group-text border-0 px-0 bg-transparent"><span
+                                                class="opacity-50">giây</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                                <div class="input-group-wlb">
+                                    <label class="small opacity-50">Thời gian bắt lỗi đi bộ</label>
+                                    <div class="input-wrap d-flex">
+                                        <input type="text" class="form-control border-end-0 flex-grow-1" value="5"
+                                            placeholder="">
+                                        <span class="input-group-text border-0 px-0 bg-transparent"><span
+                                                class="opacity-50">giây</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                                <div class="input-group-wlb">
+                                    <label class="small opacity-50">Chiều cao quá khổ</label>
+                                    <div class="input-wrap d-flex">
+                                        <input type="text" class="form-control border-end-0 flex-grow-1" value="4.2"
+                                            placeholder="">
+                                        <span class="input-group-text border-0 px-0 bg-transparent"><span
+                                                class="opacity-50">mét</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-6">
+                                <div class="input-group-wlb">
+                                    <label class="small opacity-50">Khoảng thời gian bắt lỗi</label>
+                                    <div class="input-wrap d-flex">
+                                        <input type="text" class="form-control border-end-0 flex-grow-1" value="5-22"
+                                            placeholder="">
+                                        <span class="input-group-text border-0 px-0 bg-transparent"><span
+                                                class="opacity-50">0:00 - 24:00</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-6">
+                                <div class="input-group-wlb">
+                                    <label class="small opacity-50">Danh sách lỗi</label>
+                                    <div class="input-wrap">
+                                        <input type="text" class="form-control border-end-0 flex-grow-1" value=""
+                                            placeholder="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer py-2 bg-light-primary border-top-0">
+                    <button type="button" class="btn btn-outline-secondary">Xoá trắng</button> <button type="button"
+                        class="btn btn-success text-white" data-bs-dismiss="modal" aria-label="Close">Lưu cấu
+                        hình</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal LandSeting -->
+    <!-- BEGIN Inlucde JS -->
+    <script src="assets/includes/plugins.js"></script>
+    <script src="assets/js/main.js"></script>
+    <!-- END Inlucde JS -->
+    <!-- BEGIN Only for this page  -->
+    <script>
+        document.querySelector('.item-management-camera > .nav-link').classList.add("active");
+    </script>
+</body>
+
+</html>

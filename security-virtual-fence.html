@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <title>AsiTraffic - Danh sách vi phạm An Ninh</title>
+    <!-- BEGIN Includes Styles  -->
+    <script src="assets/includes/styles.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <!-- END Includes Styles  -->
+</head><body>
+    <script src="assets/js/body_open.js"></script>
+    <!-- BEGIN Site -->
+    <div class="site full-height">
+        <script src="assets/includes/site-sidebar.js"></script>
+        <!-- BEGIN Site Main -->
+        <div class="site-main h-100 d-flex flex-column" id="site-main" data-overlayscrollbars-initialize>
+            <!-- BEGIN Page Header -->
+            <div class="page-header py-2 px-1 flex-shrink-0 mb-auto sticky-top shadow-sm border border-primary border-opacity-10">
+                <div class="container-fluid">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="page-header-start">
+                            <h4 class="text-primary fs-3 lh-1 fw-bold mb-0"></span>Ứng dụng hàng rào ảo</h4>
+                        </div>
+                        <div class="page-header-end">
+                            <div class="input-group input-group-sm shadow-sm">
+                                <span class="input-group-text bg-light border-primary border-opacity-25 px-3">
+                                    <i class="fa-solid fa-camera-cctv text-primary fs-5"></i>
+                                </span>
+                                <select class="form-select border-primary border-opacity-25 fs-6 fw-medium py-2 ps-3 text-dark bg-white cursor-pointer">
+                                    <option value="0" class="fw-medium text-dark bg-white">Camera Khuôn viên</option>
+                                    <option value="1" class="fw-medium text-dark bg-light">Camera Ra Vào</option>
+                                    <option value="2" class="fw-medium text-dark bg-white">Camera Văn Phòng</option>
+                                    <option value="3" class="fw-medium text-dark bg-light">Camera Hành lang</option>
+                                    <option value="4" class="fw-medium text-dark bg-white">Camera Hầm</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Header -->
+            <!-- BEGIN Page Content -->
+            <div class="page-content flex-grow-1 px-1 custom-scroll" data-overlayscrollbars-initialize style="min-height: 500px;">
+                <div class="container-fluid h-100 d-flex flex-column">
+                    <div class="flex-grow-1">
+                        <div class="row h-50 g-3 align-items-stretch pt-3">
+                            <div class="col-lg-9">
+                                <div class="card h-100">
+                                    <div class="card-body p-0">
+                                        <div class="cam-area h-100 w-100 position-relative d-flex flex-column justify-content-center align-items-center text-center"
+                                             data-bs-toggle="modal" data-bs-target="#cameraModal" style="cursor: pointer;">
+                                            <div class="position-absolute top-0 start-0 w-100 h-100 cam-link"></div>
+                                            <div class="position-absolute top-0 start-0 w-100 h-100 bg-secondary bg-opacity-50"></div>
+                                            <div class="position-relative z-3">
+                                                <h1 class="mb-2 text-white text-opacity-75 display-4">Chưa cấu hình</h1>
+                                                <a href="#" class="h4 text-white text-opacity-75 fs-3 text-decoration-none">Click vào đây</a>
+                                            </div>
+                                            <!-- Thẻ a chỉ hiện khi đã có virtual fence -->
+                                            <a id="regionNameDisplay" class="position-absolute bottom-0 end-0 m-3 text-white z-3 d-none fs-1" style="text-shadow: 1px 1px 3px #010101;">
+                                                Sửa cấu hình
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <!-- BEGIN Card List Cameras -->
+                                <div class="card card-primary h-100">
+                                    <div
+                                        class="card-header py-2 d-flex align-items-center justify-content-between border-bottom-0">
+                                        <h6 class="card-title fw-bold mb-0 py-1 d-flex align-items-center"><span class="border small text-danger border-danger ps-2 pe-1 me-2">Live <sup class="dot bg-danger animate__animated animate__flash animate__infinite">&nbsp;</sup></span>
+                                            Vi phạm
+                                        </h6>
+                                        <div class="border d-flex align-items-center ms-2 border-primary border-opacity-50">
+                                                <button class="btn btn-sm btn-none text-primary fw-bold"
+                                                onclick="location.href='virtual-fence-history.html';">
+                                                <i class="fa-regular fa-history me-1"></i>
+                                                Lịch sử
+                                                </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body pt-3 custom-scroll" data-overlayscrollbars-initialize>
+                                        <div class="pb-3 position-relative" style="max-height:20rem">
+                                            <h3 class="text-center position-relative start-50 translate-middle custom-h1 d-flex align-items-center justify-content-center fs-3">Chưa có dữ liệu</h3>
+                                            <a class="text-center position-relative start-50 translate-middle custom-h1 d-flex align-items-center justify-content-center text-decoration-underline" href="./security-virtual-fence-detail.html">Dữ liệu chi tiết</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- END Card List Cameras -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Content -->
+        </div>
+        <!-- END Site Main-->
+    </div>
+    <!-- END Site Header -->
+    </div>
+    <!-- END Site -->
+    <!-- BEGIN Filter Offcanvas -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="filterOffCanvas">
+        <div class="offcanvas-header bg-primary p-2">
+            <h6 class="offcanvas-title text-white"><i class="fa-solid fa-filter me-2"></i> <span class="fw-bold">Bộ lọc
+                    danh sách</span></h6>
+            <div class="d-flex align-items-center">
+                <div class="form-check form-switch form-filter-visible" data-bs-toggle="tooltip"
+                    data-bs-placement="left" data-bs-title="Giữ bộ lọc luôn hiện">
+                    <input class="form-check-input" type="checkbox" id="filterVisible">
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div class="h-100 d-flex flex-column">
+                <div class="inner p-2 flex-grow-1 custom-scroll" data-overlayscrollbars-initialize>
+                    <!-- BEGIN Choose Violation Date Time -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Chọn khoảng thời gian</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <div class="input-group input-group-wif">
+                                <input type="text" id="fromDateTime" class="form-control border-end-0" value=""
+                                    placeholder="YYYY/MM/DD H:i">
+                                <span class="input-group-text bg-transparent border-start-0"><i
+                                        class="fa-regular fa-calendar opacity-50"></i></span>
+                            </div>
+                            <div class="text-center text-secondary">
+                                <i class="fa-regular fa-chevron-down"></i>
+                            </div>
+                            <div class="input-group input-group-wif">
+                                <input type="text" id="toDateTime" class="form-control border-end-0" value=""
+                                    placeholder="YYYY/MM/DD H:i">
+                                <span class="input-group-text bg-transparent"><i
+                                        class="fa-regular fa-calendar opacity-50"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END Choose Violation Date Time -->
+                    <!-- BEGIN Choose Violation Type -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Loại vi phạm</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" value=""
+                                    onclick="toggleCheckboxs('violation-type')" id="violation-type-all" checked>
+                                <label class="form-check-label" for="violation-type-all">
+                                    Tất cả
+                                </label>
+                            </div>
+                            <hr class="my-1">
+                            <div class="custom-scroll" data-overlayscrollbars-initialize style="max-height: 6rem;">
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-1" checked>
+                                    <label class="form-check-label" for="violation-type-1">Vứt rác bừa bãi</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-2" checked>
+                                    <label class="form-check-label" for="violation-type-2">Tụ tập đám đông</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-3" checked>
+                                    <label class="form-check-label" for="violation-type-3">Đánh nhau</label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="violation-type" value=""
+                                        id="violation-type-4" checked>
+                                    <label class="form-check-label" for="violation-type-4">Cháy nổ</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END Choose Violation Type -->
+                    <!-- BEGIN Choose Violation Location -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Địa điểm</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <select id="filter_location" class="form-select mb-2">
+                                <option value="0">Tất cả địa điểm</option>
+                                <option value="1">Cổng công an Tỉnh</option>
+                                <option value="2">Ngã tư đường X</option>
+                            </select>
+                            <select class="form-select" disabled>
+                                <option value="0">Tất cả các Camera</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- END Choose Violation Location -->
+                </div>
+                <div class="mt-auto flex-shrink-0">
+                    <button id="btn-filter-reset" class="btn btn-none w-100 text-secondary rounded-0"><i
+                            class="fa-regular fa-arrows-rotate me-2"></i><span>Trở về mặc định</span></button>
+                    <button id="btn-filter-save" class="btn btn-primary-light w-100 py-3 rounded-0"
+                        data-bs-dismiss="offcanvas" aria-label="Close"><span class="text-primary fw-bold">Lưu bộ
+                            lọc</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END Filter Offcanvas -->
+
+    <!-- BEGIN Camera Configuration Modal -->
+    <div class="modal fade no-modal-custom-anim" id="cameraModal" tabindex="-1" aria-labelledby="cameraModalLabel" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog custom-modal modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: rgb(231.3, 236.5, 242.3);">
+                    <h5 class="modal-title fs-3 text-primary fw-bold" id="cameraModalLabel">Cấu hình hàng rào ảo</h5>
+                    <button type="button" class="btn-close me-1" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0 h-100">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-9 h-100">
+                            <div class="position-relative h-100 p-3">
+                                <canvas id="cameraCanvas" class="border bg-dark w-100 h-100"></canvas>
+                                <div class="position-absolute top-0 start-0 m-3">
+                                    <small class="badge bg-primary">Chọn 5 điểm để tạo vùng</small>
+                                </div>
+                                <div class="position-absolute bottom-0 end-0 m-3 d-none" id="pointCounter">
+                                    <small class="badge bg-warning text-dark">Đã chọn: <span id="pointCount">0</span>/5 điểm</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 h-100">
+                            <div class="h-100 d-flex flex-column p-3" id="regionsPanel">
+                                <h6 class="c-title text-uppercase text-primary fw-bold mb-2">Danh sách vùng</h6>
+                                <div id="regionsList" class="overflow-y-auto flex-grow-1">
+                                    <p class="text-muted small mb-0 ">Chưa có vùng nào được tạo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <hr class="m-3 mt-0">
+                    <div class="modal-footer p-0 border-0">
+                        <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng lại</button> -->
+                        <button type="button" class="btn btn-success text-white px-4 m-3 mt-0" id="saveAllRegions">Lưu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END Camera Configuration Modal -->
+
+    <!-- BEGIN Region Configuration Modal -->
+    <div class="modal no-modal-custom-anim fade" id="regionConfigModal" tabindex="-1" aria-labelledby="regionConfigModalLabel" aria-hidden="true" data-bs-backdrop="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border border-primary" style="min-height: 273px">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="regionConfigModalLabel">Cấu hình vùng</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body modal-scroll" style="max-height: calc(100vh - 200px)">
+                    <div class="mb-2">
+                        <label for="regionName" class="form-label">Tên</label>
+                        <input type="text" id="regionName" class="form-control" placeholder="Nhập tên vùng">
+                    </div>
+                    <div class="mb-2">
+                        <label for="regionColor" class="form-label">Màu</label>
+                        <div class="d-flex gap-2">
+                            <input type="text" class="form-control" value="#dc3545" readonly>
+                            <input type="color" id="regionColor" class="form-control form-control-color" value="#dc3545">
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label for="regionTime" class="form-label">Thời gian</label>
+                        <div class="input-group">
+                            <input type="time" id="regionTimeFrom" class="form-control" value="00:00">
+                            <span class="input-group-text p-2">-</span>
+                            <input type="time" id="regionTimeTo" class="form-control" value="23:59">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary" id="discardRegion">Bỏ qua</button>
+                    <button type="button" class="btn btn-primary" id="saveRegion">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END Region Configuration Modal -->
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer" style="z-index: 1055">
+        <div id="toastMessage" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header d-flex align-items-center">
+                <i id="toastIcon" class="fa me-2"></i>
+                <strong class="me-auto" id="toastTitle">Thông báo</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toastBody">
+                Nội dung thông báo
+            </div>
+        </div>
+    </div>
+
+    <!-- BEGIN Inlucde JS -->
+    <script src="assets/includes/plugins.js"></script>
+    <script src="assets/js/main.js"></script>
+    <!-- END Inlucde JS -->
+    <!-- BEGIN Only for this page  -->
+    <script>
+        //Menu Active
+        document.querySelector('.item-security-virtual-fence > .nav-link').classList.add("active");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            flatpickr("#fromDateTime", {
+                enableTime: true,
+                dateFormat: "Y/m/d H:i",
+                locale: "vn"
+            });
+            flatpickr("#toDateTime", {
+                enableTime: true,
+                dateFormat: "Y/m/d H:i",
+                locale: "vn"
+            });
+
+            // Check if we need to auto-open the modal
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('openModal') === 'true') {
+                // Auto-open the camera modal
+                setTimeout(() => {
+                    const modal = document.getElementById('cameraModal');
+                    if (modal) {
+                        const bsModal = new bootstrap.Modal(modal, {
+                            backdrop: 'static',
+                            keyboard: false
+                        });
+                        bsModal.show();
+                    }
+                }, 500); // Delay to ensure everything is loaded
+            }
+        });
+        //Nice Select
+        NiceSelect.bind(document.getElementById("filter_location"), {
+            searchable: true,
+            placeholder: 'Tất cả địa điểm',
+            searchtext: 'Tìm kiếm',
+            selectedtext: ''
+        });
+    </script>
+    <!-- BEGIN Virtual Fence JS -->
+    <script src="assets/js/virtual-fence.js"></script>
+    <!-- END Virtual Fence JS -->
+</body>
+
+</html>

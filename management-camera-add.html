@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <title>ASI - AI - Thêm mới camera</title>
+    <!-- BEGIN Includes Styles  -->
+    <script src="assets/includes/styles.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <!-- END Includes Styles  -->
+</head>
+
+<body>
+    <script src="assets/js/body_open.js"></script>
+    <!-- BEGIN Site -->
+    <div class="site full-height">
+        <script src="assets/includes/site-sidebar.js"></script>
+        <!-- BEGIN Site Main -->
+        <div class="site-main h-100 d-flex flex-column" id="site-main" data-overlayscrollbars-initialize>
+            <!-- BEGIN Site Main -->
+            <div class="site-main h-100 d-flex flex-column" id="site-main" data-overlayscrollbars-initialize>
+                <!-- BEGIN Page Header -->
+                <div
+                    class="page-header py-3 px-1 flex-shrink-0 mb-auto sticky-top shadow-sm border border-primary border-opacity-10" style="min-height: 57px;">
+                    <div class="container-fluid">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="page-header-start">
+                                <h4 class="text-primary fs-3 lh-1 fw-bold mb-0"></span>Thêm mới camera</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END Page Header -->
+                <!-- BEGIN Page Content -->
+                <div class="page-content flex-grow-1 px-1 custom-scroll" data-overlayscrollbars-initialize>
+                    <div class="container-fluid h-100 d-flex flex-column">
+                        <div class="flex-grow-1">
+                            <div class="row h-100 g-3 align-items-stretch mb-3 mt-1">
+                                <div class="col-md-8 col-lg-6 col-xl-4">
+                                    <div class="card card-primary shadow-sm h-100">
+                                        <div class="card-header border-bottom-0">
+                                            <h6 class="card-title text-primary fw-bold mb-0 py-1">Thêm mới Camera</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="mb-4">
+                                                <h6 class="c-title text-uppercase text-primary fw-bold mb-2">Thông tin
+                                                    Camera</h6>
+                                                <div class="input-group-wlb mb-2">
+                                                    <label class="small opacity-50">Tên Camera</label>
+                                                    <div class="input-wrap d-flex">
+                                                        <input type="text" class="form-control border-end-0 flex-grow-1"
+                                                            value="" placeholder="Nhập tên Camera">
+                                                        <span class="input-group-text border-0 px-0 bg-transparent"><i
+                                                                class="fa-regular fa-camera-cctv opacity-50"></i></span>
+                                                    </div>
+                                                </div>
+                                                <div class="input-group-wlb mb-2">
+                                                    <label class="small opacity-50">Mã Camera</label>
+                                                    <div class="input-wrap d-flex">
+                                                        <input type="text" class="form-control border-end-0 flex-grow-1"
+                                                            value="" placeholder="Nhập mã Camera">
+                                                        <span class="input-group-text border-0 px-0 bg-transparent"><i
+                                                                class="fa-regular fa-qrcode opacity-50"></i></span>
+                                                    </div>
+                                                </div>
+                                                <div class="input-group-wlb mb-2">
+                                                    <label class="small opacity-50">Loại Camera</label>
+                                                    <div class="input-wrap">
+                                                        <select class="form-select">
+                                                            <option value="0">AVIS - 1080P</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="input-group-wlb mb-2">
+                                                    <label class="small opacity-50">Link Camera</label>
+                                                    <div class="input-wrap d-flex">
+                                                        <input type="text" class="form-control border-end-0 flex-grow-1"
+                                                            value="" placeholder="rtsp://">
+                                                        <span class="input-group-text border-0 px-0 bg-transparent"><i
+                                                                class="fa-regular fa-link opacity-50"></i></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                                <label class="small opacity-50">Trạng thái</label>
+                                                <div class="form-check form-switch form-check-reverse">
+                                                    <label class="form-check-label" for="status">Hoạt động</label>
+                                                    <input class="form-check-input" type="checkbox" role="switch"
+                                                        id="status" checked>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer border-top-0 bg-transparent">
+                                            <div class="text-end border-top py-2">
+                                                <button class="btn btn-success text-white px-4"
+                                                    onclick="location.href='management-cameras-list.html';">Thêm
+                                                    mới</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END Page Content -->
+            </div>
+            <!-- END Site Main-->
+        </div>
+        <!-- END Site Header -->
+    </div>
+    <!-- END Site -->
+    <!-- BEGIN Inlucde JS -->
+    <script src="assets/includes/plugins.js"></script>
+    <script src="assets/js/main.js"></script>
+    <!-- END Inlucde JS -->
+    <!-- BEGIN Only for this page  -->
+    <script>
+        document.querySelector('.item-management-camera > .nav-link').classList.add("active");
+    </script>
+</body>
+
+</html>

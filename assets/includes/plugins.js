@@ -1,0 +1,11 @@
+document.write(' <script src=\"node_modules/@popperjs/core/dist/umd/popper.min.js\"></script>\n');
+document.write('    <script src=\"node_modules/bootstrap/dist/js/bootstrap.min.js\"></script>\n');
+document.write('    <script src=\"node_modules/overlayscrollbars/browser/overlayscrollbars.browser.es6.js\"></script>\n');
+document.write('    <script src=\"node_modules/bs5-lightbox/dist/index.bundle.min.js\"></script>\n');
+document.write('    <script src=\"node_modules/flatpickr/dist/flatpickr.min.js\"></script>\n');
+document.write('    <script src=\"node_modules/flatpickr/dist/l10n/vn.js\"></script>\n');
+document.write('    <script src=\"node_modules/nice-select2/dist/js/nice-select2.js\"></script>\n');
+document.write('    <script src=\"node_modules/cleave.js/dist/cleave.min.js\"></script>\n');
+document.write('    <script src=\"node_modules/cleave.js/dist/addons/cleave-phone.vn.js\"></script>\n');
+document.write('    <script src=\"assets/js/lottie.min.js\"></script>');
+document.write('    <script src=\"assets/js/notification.js\"></script>');

@@ -1,0 +1,109 @@
+/* -------------------
+Page Lookup
+ --------------------*/
+
+.page.lookup {
+    background: rgb(255, 255, 255);
+    background: -moz-linear-gradient(left, rgba(255, 255, 255, 1) 0%, rgba(238, 238, 238, 1) 100%);
+    background: -webkit-linear-gradient(left, rgba(255, 255, 255, 1) 0%, rgba(238, 238, 238, 1) 100%);
+    background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(238, 238, 238, 1) 100%);
+    .top-bar {
+        background: #212529 url(../img/sign-in-banner.jpg) 50% 70% no-repeat;
+        color: #fff;
+        padding-bottom: 3.125rem;
+        .site-brand {
+            .site-title {
+                .site-link {
+                    .site-logo {
+                        max-height: 60px;
+                    }
+                }
+            }
+        }
+        .nav {
+            .nav-item {
+                .nav-link {
+                    color: #fff;
+                }
+            }
+        }
+    }
+}
+
+
+/* Search Form */
+
+.search-violation-form {
+    margin-top: -3.125rem;
+    position: relative;
+    z-index: 444;
+    .nav-tabs {
+        .nav-item {
+            .nav-link {
+                background-color: #eee;
+                border-color: #eee;
+                border-top-left-radius: 0.5rem;
+                border-top-right-radius: 0.5rem;
+                font-weight: bold;
+                font-size: 0.875rem;
+                padding-bottom: 0.65rem !important;
+                padding-top: 0.65rem;
+                &.active {
+                    background-color: #fff;
+                    color: #000;
+                    border-bottom: 1px solid #fff;
+                }
+            }
+            &:first-child {
+                margin-right: 0.25rem;
+            }
+            &:last-child {
+                margin-left: 0.25rem;
+            }
+        }
+    }
+    .tab-content {
+        border-bottom-left-radius: 0.25rem;
+        border-bottom-right-radius: 0.25rem;
+        .input-group {
+            .form-control {
+                background-color: #fff;
+                border-color: #ccc !important;
+                box-shadow: none;
+                .input-group-text {
+                    border-color: #ccc !important;
+                }
+            }
+            &:focus-within {
+                .form-control {
+                    box-shadow: none;
+                    border-color: #3E4095 !important;
+                }
+                .input-group-text {
+                    border-color: #3E4095 !important;
+                }
+            }
+        }
+    }
+}
+
+
+/* List Result */
+
+.list-result {
+    .result-item {
+        .item-thumb {
+            width: 12rem;
+        }
+    }
+}
+
+@media screen and (max-width:540px) {
+    .list-result {
+        .result-item {
+            .item-thumb {
+                width: 100%;
+            }
+        }
+    }
+}

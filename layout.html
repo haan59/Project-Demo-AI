@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <title>ASI - AI - Layout</title>
+    <!-- BEGIN Includes Styles -->
+    <script src="assets/includes/styles.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <!-- END Includes Styles -->
+</head>
+
+<body>
+    <script src="assets/js/body_open.js"></script>
+    <!-- BEGIN Site -->
+    <div class="site full-height">
+        <script src="assets/includes/site-sidebar.js"></script>
+        <script src="assets/includes/site-header.js"></script>
+        <!-- BEGIN Site Main -->
+        <div class="site-main h-100 d-flex flex-column" id="site-main" data-overlayscrollbars-initialize>
+            <!-- BEGIN Page Content -->
+            <div class="page-content flex-grow-1 px-1 custom-scroll" data-overlayscrollbars-initialize>
+                <div class="container-fluid h-100 d-flex flex-column">
+                    <div class="page-navigation mb-auto flex-shrink-0 py-2 sticky-top">
+                        <!-- BEGIN Breadcrumb -->
+                        <nav style="--bs-breadcrumb-divider: url(&#34;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E&#34;);"
+                            aria-label="breadcrumb">
+                            <ol class="breadcrumb mb-0">
+                                <li class="breadcrumb-item small"><a href="#">Home</a></li>
+                                <li class="breadcrumb-item small active" aria-current="page">Library</li>
+                            </ol>
+                        </nav>
+                        <!-- END Breadcrumb -->
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="d-flex flex-column justify-content-center align-items-center h-100">
+                            <div class="w-256px position-relative my-4">
+                                <span id="truck"></span>
+                                <div class="text-center opacity-50 w-100 position-absolute left-0 bottom-0 pb-3">Đang
+                                    tải dữ liệu</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Content -->
+        </div>
+        <!-- END Site Main-->
+    </div>
+    <!-- END Site -->
+    <!-- BEGIN Inlucde JS -->
+    <script src="assets/includes/plugins.js"></script>
+    <script src="assets/js/main.js"></script>
+    <!-- END Inlucde JS -->
+    <!-- BEGIN Only for this page  -->
+    <script>
+        var truck_animation = bodymovin.loadAnimation({
+            container: document.getElementById('truck'), // Required
+            path: 'assets/img/97311-truck.json', // Required
+            renderer: 'svg', // Required
+            loop: true, // Optional
+            autoplay: true, // Optional
+            name: "Truck", // Name for future reference. Optional.
+        });
+    </script>
+</body>
+
+</html>

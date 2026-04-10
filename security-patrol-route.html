@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <title>ASI - AI - Lộ trình tuần tra</title>
+    <!-- BEGIN Includes Styles  -->
+    <script src="assets/includes/styles.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <!-- END Includes Styles  -->
+</head>
+
+<body>
+    <script src="assets/js/body_open.js"></script>
+    <!-- BEGIN Site -->
+    <div class="site full-height">
+        <script src="assets/includes/site-sidebar.js"></script>
+        <!-- BEGIN Site Main -->
+        <div class="site-main h-100 d-flex flex-column" id="site-main" data-overlayscrollbars-initialize>
+            <!-- BEGIN Page Header -->
+            <div
+                class="page-header py-2 px-1 flex-shrink-0 mb-auto sticky-top shadow-sm border border-primary border-opacity-10">
+                <div class="container-fluid">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="page-header-start">
+                            <h4 class="text-primary fs-3 lh-1 fw-bold mb-0"></span>Lộ trình tuần tra bảo vệ</h4>
+                        </div>
+                        <div class="page-header-end">
+                            <div class="input-group input-group-sm shadow-sm" style="max-width: 220px;">
+                                <span class="input-group-text bg-light border-primary border-opacity-25 px-3">
+                                    <i class="fa-regular fa-calendar-days text-primary fs-4"></i>
+                                </span>
+                                <input type="text" id="date"
+                                    class="form-control flatpickr-input flex-grow-1 rounded-0 btn-filter-toggle text-decoration-underline border-primary border-opacity-25 fs-6 fw-medium py-2 px-3 bg-white"
+                                    value="" placeholder="Lọc theo thời gian" readonly="readonly">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Header -->
+
+            <!-- BEGIN Page Content -->
+            <div class="page-content flex-grow-1 px-1 custom-scroll" data-overlayscrollbars-initialize>
+                <div class="container-fluid h-100 d-flex flex-column">
+                    <div class="flex-grow-1">
+                        <div class="container-fluid px-0 py-2">
+                            <div class="d-flex justify-content-between align-items-center my-2">
+                                <div class="page-title">
+                                    <h4 class="text-primary mb-0 fs-4 fw-bold lh-1">Danh sách<span></span></h4>
+                                </div>
+                                <div class="page-header-end">
+                                    <button class="btn btn-custom-new btn-primary py-2 ps-4 rounded-2 shadow-sm"
+                                        onclick="location.href='security-patrol-route-add.html';
+                                        " style="transform: translateY(0px); transition: all 0.15s ease;"
+                                        onmousedown="this.style.transform='translateY(1px)'; this.style.boxShadow='0 2px 4px rgba(0,0,0,0.2)'"
+                                        onmouseup="this.style.transform='translateY(0px)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.15)'"
+                                        onmouseleave="this.style.transform='translateY(0px)'; this.style.boxShadow='0 4px 8px rgba(0,0,0,0.15)'"><i
+                                            class="fa-solid fa-plus me-2  fs-6"></i>
+                                        <span class="d-none d-md-inline-block">Thêm</span></button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- begin patrol route morning -->
+                        <div class="page-content__patrol-route content__patrol-route-afternoon mb-5">
+                            <div class="patrol-route-inner border border-2 px-3 py-3 rounded-3">
+                                <div class="patrol-route-status d-flex">
+                                    <div class="patrol-route-title fs-4 lh-1 fs-normal">
+                                        Lộ trình tuần tra bảo vệ - <span class="shift">Buổi chiều</span>
+                                    </div>
+                                    <div
+                                        class="patrol-route-progress ms-auto fs-6 lh-1 border px-3 py-1 rounded-3 bg-primary text-white">
+                                        <div class="progress-value d-inline fw-bold">
+                                            Lộ trình:
+                                            <span class="text-black ms-2 text-white ">4/10</span>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="patrol-route-card-list custom-scroll" data-overlayscrollbars-initialize>
+                                    <div class="patrol-route-card-inner d-flex align-items-center"
+                                        style="width: max-content; min-width: 50rem;">
+                                        <!-- Timeline line -->
+                                        <div class="timeline-line-card"></div>
+
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon mb-2">
+                                                    <i class="fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    13:00 -13:15
+                                                </div>
+                                                <div class="hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3 position-relative">
+                                                        <img src="assets/img/security-patrol-route.png" alt=""
+                                                            class="w-100">
+                                                        <div class="position-absolute top-0 start-0 w-100 h-100 p-1 d-flex justify-content-end align-items-end z-100">
+                                                            <a href="assets/img/security-patrol-route.png" data-toggle="lightbox" class="text-white"><i class="fa-regular fa-magnifying-glass-plus"></i>
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        Nguyễn Văn B</div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        Trong danh sách bảo vệ</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon mb-2">
+                                                    <i class="fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    13:30 -13:45
+                                                </div>
+                                                <div class="hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <img src="assets/img/security-patrol-route.png" alt=""
+                                                            class="w-100">
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        Nguyễn Văn B</div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        Trong danh sách bảo vệ</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon mb-2 active-nodata">
+                                                    <!-- <i class="icon-no-data fa-regular fa-check"></i> -->
+                                                    <i class="icon-no-data fa-regular fa-exclamation fs-5"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    14:00 - 14:15
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-2">
+                                                        <img src="assets/img/media/ava-48.jpg" alt="">
+                                                    </div>
+
+                                                    <!-- Khi có dữ liệu -->
+                                                    <!-- <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        Nguyễn Văn B</div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-1 opacity-50">
+                                                        Trong danh sách bảo vệ</div> -->
+
+                                                    <!-- Khi không có dữ liệu -->
+                                                    <div class="no-data fs-6 fw-medium lh-1 pt-3">Không có dữ liệu</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon mb-2">
+                                                    <i class="fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    14:30 - 14:45
+                                                </div>
+                                                <div class="hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <img src="assets/img/security-patrol-route.png" alt=""
+                                                            class="w-100">
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        Nguyễn Văn B</div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        Trong danh sách bảo vệ</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon mb-2">
+                                                    <i class="fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    15:00 - 15:15
+                                                </div>
+                                                <div class="hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <img src="assets/img/security-patrol-route.png" alt=""
+                                                            class="w-100">
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        Nguyễn Văn B</div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        Trong danh sách bảo vệ</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon inactive mb-2 ">
+                                                    <i class="icon-inactive fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time time-inactive mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    15:30 - 15:45
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-2">
+                                                        <!-- img -->
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        </div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-1 opacity-50">
+                                                        </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon inactive mb-2 ">
+                                                    <i class="icon-inactive fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time time-inactive mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    16:00 - 16:15
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-2">
+                                                        <!-- img -->
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        </div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-1 opacity-50">
+                                                        </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon inactive mb-2 ">
+                                                    <i class="icon-inactive fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time time-inactive mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    16:30 - 16:45
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-2">
+                                                        <!-- img -->
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        </div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-1 opacity-50">
+                                                        </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon inactive mb-2 ">
+                                                    <i class="icon-inactive fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time time-inactive mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    17:00 - 17:15
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-2">
+                                                        <!-- img -->
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        </div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-1 opacity-50">
+                                                        </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <!-- end patrol route morning -->
+                        <!-- bengin patrol route afternoon -->
+                        <div class="page-content__patrol-route content__patrol-route-afternoon mb-5">
+                            <div class="patrol-route-inner border border-2 px-3 py-3 rounded-3">
+                                <div class="patrol-route-status d-flex">
+                                    <div class="patrol-route-title fs-4 lh-1 fs-normal">
+                                        Lộ trình tuần tra bảo vệ - <span class="shift">Buổi sáng</span>
+                                    </div>
+                                    <div
+                                        class="patrol-route-progress ms-auto fs-6 lh-1 border px-3 py-1 rounded-3 bg-primary text-white">
+                                        <div class="progress-value d-inline fw-bold">
+                                            Lộ trình:
+                                            <span class="text-black ms-2 text-white ">3/10</span>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="patrol-route-card-list custom-scroll" data-overlayscrollbars-initialize>
+                                    <div class="patrol-route-card-inner d-flex align-items-center"
+                                        style="width: max-content; min-width: 50rem;">
+                                        <!-- Timeline line -->
+                                        <div class="timeline-line-card"></div>
+
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon mb-2">
+                                                    <i class="fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    08:00 - 08:15
+                                                </div>
+                                                <div class="hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <img src="assets/img/security-patrol-route.png" alt=""
+                                                            class="w-100">
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        Nguyễn Văn B</div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        Trong danh sách bảo vệ</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon mb-2">
+                                                    <i class="fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    08:30 - 08:45
+                                                </div>
+                                                <div class="hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <img src="assets/img/security-patrol-route.png" alt=""
+                                                            class="w-100">
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        Nguyễn Văn B</div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        Trong danh sách bảo vệ</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon mb-2 active-nodata">
+                                                    <!-- <i class="icon-no-data fa-regular fa-check"></i> -->
+                                                    <i class="icon-no-data fa-regular fa-exclamation fs-5"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    09:00 - 09:15
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <img src="assets/img/media/ava-48.jpg" alt="">
+                                                    </div>
+
+                                                    <!-- Khi có dữ liệu -->
+                                                    <!-- <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        Nguyễn Văn B</div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-1 opacity-50">
+                                                        Trong danh sách bảo vệ</div> -->
+
+                                                    <!-- Khi không có dữ liệu -->
+                                                    <div class="no-data fs-6 fw-medium lh-1 pt-3">Không có dữ liệu</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon mb-2">
+                                                    <i class="fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    09:30 - 09:45
+                                                </div>
+                                                <div class="hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <img src="assets/img/security-patrol-route.png" alt=""
+                                                            class="w-100">
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        Nguyễn Văn B</div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        Trong danh sách bảo vệ</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon inactive mb-2 ">
+                                                    <i class="icon-inactive fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time time-inactive mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    10:30 - 10:45
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <!-- img -->
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        </div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon inactive mb-2 ">
+                                                    <i class="icon-inactive fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time time-inactive mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    10:30 - 10:45
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <!-- img -->
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        </div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon inactive mb-2 ">
+                                                    <i class="icon-inactive fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time time-inactive mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    11:00 - 11:15
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <!-- img -->
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        </div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="patrol-route-card card border-0 shadow-none">
+                                            <div class="card-body border-top-0 d-flex flex-column align-items-center">
+                                                <div class="card-icon patrol-route-card-icon inactive mb-2 ">
+                                                    <i class="icon-inactive fa-regular fa-check"></i>
+                                                </div>
+                                                <div
+                                                    class="card-time patrol-route-card-time time-inactive mb-2 fs-6 lh-1 fw-normal text-nowrap">
+                                                    11:30 - 11:45
+                                                </div>
+                                                <div class="hover-card-wrapper no-hover-card-wrapper border p-3 rounded-2 mt-1">
+                                                    <div class="card-img patrol-route-card-img mb-3">
+                                                        <!-- img -->
+                                                    </div>
+                                                    <div class="card-name patrol-route-card-name fs-6 lh-sm fw-bold">
+                                                        </div>
+                                                    <div class="card-des patrol-route-card-des fs-6 lh-sm opacity-50">
+                                                        </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- end patrol route afternoon -->
+                    </div>
+
+                </div>
+            </div>
+            <!-- END Page Content -->
+        </div>
+        <!-- END Site Main-->
+    </div>
+    <!-- END Site -->
+    <!-- BEGIN Filter Offcanvas -->
+    <div class="offcanvas offcanvas-end" data-bs-backdrop="static" tabindex="-1" id="filterOffCanvas">
+        <div class="offcanvas-header bg-primary p-2">
+            <h6 class="offcanvas-title text-white"><i class="fa-solid fa-filter me-2"></i> <span class="fw-bold">Bộ lọc
+                    danh sách</span></h6>
+            <div class="d-flex align-items-center">
+                <div class="form-check form-switch form-filter-visible" data-bs-toggle="tooltip"
+                    data-bs-placement="left" data-bs-title="Giữ bộ lọc luôn hiện">
+                    <input class="form-check-input" type="checkbox" id="filterVisible">
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+        <div class="offcanvas-body p-0">
+            <div class="h-100 d-flex flex-column">
+                <div class="inner p-2 flex-grow-1 custom-scroll" data-overlayscrollbars-initialize>
+                    <!-- BEGIN Choose Location -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Khu vực</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <select class="form-select mb-2">
+                                <option value="0">Tất cả Thành phố</option>
+                            </select>
+                            <select class="form-select mb-2">
+                                <option value="0">Quận/Huyện</option>
+                            </select>
+                            <select class="form-select">
+                                <option value="0">Phường Xã</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- END Choose Choose Location -->
+                    <!-- BEGIN Choose Status -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Trạng thái</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <select class="form-select">
+                                <option value="0">Đang hoạt động</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- END Choose Status -->
+                    <div class="card mb-3">
+                        <div class="card-header px-2 border-bottom-0">
+                            <h6 class="card-title fw-bold mb-0">Loại Camera</h6>
+                        </div>
+                        <div class="card-body p-2">
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" value=""
+                                    onclick="toggleCheckboxs('camera-type')" id="camera-type-all" checked>
+                                <label class="form-check-label" for="camera-type-all">
+                                    Tất cả
+                                </label>
+                            </div>
+                            <hr class="my-1">
+                            <div class="custom-scroll" style="max-height:20rem" data-overlayscrollbars-initialize>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="camera-type" value=""
+                                        id="camera-traffic" checked>
+                                    <label class="form-check-label" for="camera-traffic">
+                                        Camera Giao thông
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="camera-type" value=""
+                                        id="camera-security" checked>
+                                    <label class="form-check-label" for="vehicle-security">
+                                        Camera An Ninh
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="camera-type" value=""
+                                        id="camera-sp" checked>
+                                    <label class="form-check-label" for="camera-sp">
+                                        Camera tốc độ
+                                    </label>
+                                </div>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="checkbox" name="camera-type" value=""
+                                        id="camera-xhh" checked>
+                                    <label class="form-check-label" for="camera-xhh">
+                                        Camera xã hội hoá
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-auto flex-shrink-0">
+                    <button id="btn-filter-reset" class="btn btn-none w-100 text-secondary rounded-0"><i
+                            class="fa-regular fa-arrows-rotate me-2"></i><span>Trở về mặc định</span></button>
+                    <button id="btn-filter-save" class="btn btn-primary-light w-100 py-3 rounded-0"
+                        data-bs-dismiss="offcanvas" aria-label="Close"><span class="text-primary fw-bold">Lưu bộ
+                            lọc</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END Filter Offcanvas -->
+    <!-- Modal Confirm Delete -->
+    <div class="modal" id="modalConfirmDelete" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby=""
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p class="text-center text-primary fs-1 mb-2"><i class="fa-duotone fa-trash-can-clock"></i></p>
+                    <p class="text-center">Bạn có chắc về việc xoá camera <strong>PTZ - X</strong> không? Việc xoá
+                        camera có thể mọi dữ liệu đi kèm sẽ bị mất, trong trường hợp đó bạn có thể <strong>Dừng hoạt
+                            động</strong> của Camera đó.</p>
+                    <div class="text-center">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                            aria-label="Close">Bỏ qua</button> <button id="btn-delete" type="button"
+                            class="btn btn-danger text-white">Xác nhận xoá</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Confirm Delete -->
+
+    <!-- Modal confirm update -->
+    <!-- Modal Edit Area Camera -->
+    <div class="modal modal-edit fade" id="modalEditAreaCamera" tabindex="-1" aria-labelledby="modalEditAreaCameraLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header border-bottom-0">
+                    <div class="moda-header-inner d-flex flex-grow-1 align-items-start">
+                        <div class="modal-title">
+                            <h5 class="modal-title-text fs-2 fw-normal lh-1 text-black" id="modalEditAreaCameraLabel">
+                                ID: 30 - Camera Khuôn viên</h5>
+                            <p class="fs-4 lh-1 fw-normal text-black mb-0">Cấu hình chức năng - Hàng rào ảo</p>
+                        </div>
+                        <button type="button" class="modal-btn-close ms-auto flex-shrink-0 fs-6 border-0"
+                            data-bs-dismiss="modal" aria-label="Đóng">Đóng lại</button>
+                    </div>
+
+                </div>
+
+                <div class="modal-body flex-grow-1 custom-scroll" data-overlayscrollbars-initialize>
+                    <div class="modal-body-inner h-100 d-flex flex-column">
+                        <div class="row h-100 align-items-stretch">
+                            <div class="col-lg-8 order-2 order-lg-1">
+                                <div class="card card-black shadow-sm h-100">
+                                    <div class="card-body p-0 position-relative">
+                                        <div class="d-flex h-100 justify-content-center align-items-center">
+                                            <img src="assets/img/violations/4lp-proof/2023/07/27/99_4_3_70D179484_1690431325.0256405_55184_1.jpg"
+                                                alt="" class="responsive-img" id="targetImage">
+                                            <canvas id="drawCanvas"
+                                                style="position: absolute; top: 0; left: 0; z-index: 2;"></canvas>
+                                        </div>
+
+                                        <!-- Popup nhập thông tin -->
+                                        <div id="regionPopup" class="popup-form d-none">
+                                            <label class="form-label">Tên vùng:</label>
+                                            <input type="text" id="regionName" class="form-control mb-2" />
+
+                                            <label class="form-label">Màu sắc:</label>
+                                            <input type="color" id="regionColor"
+                                                class="form-control form-control-color mb-2" />
+
+                                            <label class="form-label">Thời gian áp dụng:</label>
+                                            <input type="text" id="regionTime" class="form-control mb-3"
+                                                placeholder="VD: 08:00 - 17:00" />
+
+                                            <div class="text-end">
+                                                <button class="btn btn-sm btn-secondary me-2" id="cancelRegion">Bỏ
+                                                    qua</button>
+                                                <button class="btn btn-sm btn-primary" id="saveRegion">Lưu</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-lg-4 order-1 order-lg-2">
+                                <div class="card h-100 border-0">
+                                    <div class="card-header border-bottom-0 pb-0 pt-1 px-0">
+                                        <div class="nav nav-tabs">
+                                            <h5 class="fs-4 lh-1 fw-normal text-black">Cấu hình</h5>
+                                        </div>
+                                    </div>
+                                    <hr />
+                                    <div class="card-body custom-scroll" data-overlayscrollbars-initialize
+                                        style="margin-left: -16px; margin-right: -16px;">
+                                        <div class="w-100" style="max-height: 20rem;">
+                                            <div class="card-body__item mb-3 rounded-2">
+                                                <div class="card-body__item-inner p-3 d-flex">
+                                                    <div class="item-left flex-grow-1">
+                                                        <h6 class="fs-4 lh-1 fw-normal text-black">Vùng số 1</h6>
+                                                        <p class="fs-6 lh-1 fw-normal text-black mb-0">Thời gian áp dụng
+                                                        </p>
+                                                    </div>
+                                                    <div
+                                                        class="item-right ms-auto flex-shrink-0 d-flex align-items-end">
+                                                        <button class="fs-6 lh-1 border-0">Xóa</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body__item mb-3 rounded-2">
+                                                <div class="card-body__item-inner p-3 d-flex">
+                                                    <div class="item-left flex-grow-1">
+                                                        <h6 class="fs-4 lh-1 fw-normal text-black">Vùng số 1</h6>
+                                                        <p class="fs-6 lh-1 fw-normal text-black mb-0">Thời gian áp dụng
+                                                        </p>
+                                                    </div>
+                                                    <div
+                                                        class="item-right ms-auto flex-shrink-0 d-flex align-items-end">
+                                                        <button class="fs-6 lh-1 border-0">Xóa</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body__item mb-3 rounded-2">
+                                                <div class="card-body__item-inner p-3 d-flex">
+                                                    <div class="item-left flex-grow-1">
+                                                        <h6 class="fs-4 lh-1 fw-normal text-black">Vùng số 1</h6>
+                                                        <p class="fs-6 lh-1 fw-normal text-black mb-0">Thời gian áp dụng
+                                                        </p>
+                                                    </div>
+                                                    <div
+                                                        class="item-right ms-auto flex-shrink-0 d-flex align-items-end">
+                                                        <button class="fs-6 lh-1 border-0">Xóa</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body__item mb-3 rounded-2">
+                                                <div class="card-body__item-inner p-3 d-flex">
+                                                    <div class="item-left flex-grow-1">
+                                                        <h6 class="fs-4 lh-1 fw-normal text-black">Vùng số 1</h6>
+                                                        <p class="fs-6 lh-1 fw-normal text-black mb-0">Thời gian áp dụng
+                                                        </p>
+                                                    </div>
+                                                    <div
+                                                        class="item-right ms-auto flex-shrink-0 d-flex align-items-end">
+                                                        <button class="fs-6 lh-1 border-0">Xóa</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body__item mb-3 rounded-2">
+                                                <div class="card-body__item-inner p-3 d-flex">
+                                                    <div class="item-left flex-grow-1">
+                                                        <h6 class="fs-4 lh-1 fw-normal text-black">Vùng số 1</h6>
+                                                        <p class="fs-6 lh-1 fw-normal text-black mb-0">Thời gian áp dụng
+                                                        </p>
+                                                    </div>
+                                                    <div
+                                                        class="item-right ms-auto flex-shrink-0 d-flex align-items-end">
+                                                        <button class="fs-6 lh-1 border-0">Xóa</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body__item mb-3 rounded-2">
+                                                <div class="card-body__item-inner p-3 d-flex">
+                                                    <div class="item-left flex-grow-1">
+                                                        <h6 class="fs-4 lh-1 fw-normal text-black">Vùng số 1</h6>
+                                                        <p class="fs-6 lh-1 fw-normal text-black mb-0">Thời gian áp dụng
+                                                        </p>
+                                                    </div>
+                                                    <div
+                                                        class="item-right ms-auto flex-shrink-0 d-flex align-items-end">
+                                                        <button class="fs-6 lh-1 border-0">Xóa</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="card-body__item mb-3 rounded-2">
+                                                <div class="card-body__item-inner p-3 d-flex">
+                                                    <div class="item-left flex-grow-1">
+                                                        <h6 class="fs-4 lh-1 fw-normal text-black">Vùng số 1</h6>
+                                                        <p class="fs-6 lh-1 fw-normal text-black mb-0">Thời gian áp dụng
+                                                        </p>
+                                                    </div>
+                                                    <div
+                                                        class="item-right ms-auto flex-shrink-0 d-flex align-items-end">
+                                                        <button class="fs-6 lh-1 border-0">Xóa</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top-0">
+                    <button type="submit" form="editProductForm"
+                        class="btn btn-primary fs-6 lh-1 fw-normal text-white">Lưu</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Modal Edit Area Camera -->
+
+    <!-- BEGIN Inlucde JS -->
+    <script src="assets/includes/plugins.js"></script>
+    <script src="assets/js/main.js"></script>
+    <!-- END Inlucde JS -->
+    <!-- BEGIN Only for this page  -->
+    <script>
+        document.querySelector('.item-security-patrol-route > .nav-link').classList.add("active");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            flatpickr("#date", {
+                dateFormat: "Y/m/d H:i",
+                locale: "vn",
+                enableTime: true
+                // mode: "range",
+            });
+
+        });
+
+        document.addEventListener('show.bs.modal', function (event) {
+            const modal = event.target;
+            if (modal.classList.contains('lightbox')) {
+                const autoHeightElements = modal.querySelectorAll('.h-auto');
+                autoHeightElements.forEach(el => el.classList.remove('h-auto'));
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

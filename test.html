@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chọn Camera và Vẽ Vùng (Polygon, không lệch)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            /* background: #f6f7f9; */
+        }
+
+        .camera-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 24px auto;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            /* Giữ tỉ lệ (thay đổi nếu cần) */
+            aspect-ratio: 16 / 9;
+        }
+
+        .camera-text {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* Đặt video và canvas phủ lên nhau, cùng kích thước container */
+        #cameraVideo,
+        #mainCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* mainCanvas không chặn pointer -> click sẽ đi xuống cameraContainer */
+        #mainCanvas {
+            pointer-events: none;
+            z-index: 20;
+            background: transparent;
+        }
+
+        /* Modal vẽ: video & canvas overlay (modalCanvas cần bắt sự kiện -> pointer-events auto) */
+        .draw-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+
+        #modalCameraVideo,
+        #modalDrawCanvas {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* modal canvas đặt absolute sau khi set kích thước pixel trong JS */
+        #modalDrawCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 20;
+            background: transparent;
+            pointer-events: auto;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #bbb;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: blue;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container py-4">
+        <h3 class="text-center mb-3">Hệ thống camera</h3>
+
+        <!-- Khung camera chính -->
+        <div class="camera-container" id="cameraContainer" title="Nhấn để chọn camera / vẽ vùng">
+            <!-- Video hiển thị -->
+            <video id="cameraVideo" autoplay muted playsinline>
+                <!-- <source src="assets/videos/street_19627.mp4" type="video/mp4" /> -->
+            </video>
+
+            <!-- Canvas overlay (chỉ vẽ, không nhận click) -->
+            <canvas id="mainCanvas">
+                <!-- <source src="assets/videos/street_19627.mp4" type="video/mp4" /> -->
+            </canvas>
+
+            <div class="camera-text" id="cameraLabel">Chưa chọn camera</div>
+        </div>
+        <div class="text-center text-muted" style="max-width:900px; margin:0 auto;">
+            <small>Nhấn vào khung video để mở chọn camera (lần đầu) hoặc vẽ vùng (từ lần sau).</small>
+        </div>
+    </div>
+
+    <!-- Modal 1: Chọn camera -->
+    <div class="modal fade" id="selectCameraModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <form class="modal-content" id="cameraForm">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chọn Camera</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Địa điểm</label>
+                        <input type="text" class="form-control" id="locationInput" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tên Camera</label>
+                        <input type="text" class="form-control" id="cameraNameInput" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">URL Camera</label>
+                        <input type="url" class="form-control" id="cameraUrlInput"
+                            placeholder="VD: https://.../stream.m3u8 hoặc https://.../video.mp4" required>
+                        <div class="form-text">Lưu ý: RTSP cần chuyển đổi sang HLS/WebRTC để phát trên trình duyệt.
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" type="submit">Xác nhận</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Vẽ vùng (polygon) -->
+    <div class="modal fade" id="drawAreaModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header">
+                    <h5 class="modal-title">Vẽ vùng trên camera</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        title="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="draw-wrapper">
+                        <!-- Modal video (hiển thị) -->
+                        <video id="modalCameraVideo" autoplay muted playsinline>
+                            <!-- <source src="assets/videos/street_19627.mp4" type="video/mp4" /> -->
+                        </video>
+
+                        <!-- Modal canvas overlay (bắt click để vẽ) -->
+                        <canvas id="modalDrawCanvas">
+                            <!-- <source src="assets/videos/street_19627.mp4" type="video/mp4" /> -->
+                        </canvas>
+                    </div>
+                    <div class="mt-2 hint">
+                        Click từng điểm để tạo vùng đa giác. Click gần điểm đầu để khép vùng. Click vào vùng đã vẽ để
+                        xóa.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="clearTempBtn">Xóa vùng đang vẽ</button>
+                    <button class="btn btn-success" id="saveAreaBtn" data-bs-dismiss="modal">Lưu vùng chọn</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /* ========= DOM refs ========= */
+        const cameraContainer = document.getElementById("cameraContainer");
+        const cameraLabel = document.getElementById("cameraLabel");
+        const cameraVideo = document.getElementById("cameraVideo");
+        const mainCanvas = document.getElementById("mainCanvas");
+        const mainCtx = mainCanvas.getContext("2d");
+
+        const selectCameraModal = new bootstrap.Modal(document.getElementById('selectCameraModal'));
+        const drawAreaModal = new bootstrap.Modal(document.getElementById('drawAreaModal'));
+
+        const modalVideo = document.getElementById("modalCameraVideo");
+        const modalCanvas = document.getElementById("modalDrawCanvas");
+        const modalCtx = modalCanvas.getContext("2d");
+
+        const clearTempBtn = document.getElementById("clearTempBtn");
+        const saveAreaBtn = document.getElementById("saveAreaBtn");
+
+        /* ========= State ========= */
+        let firstSelection = true;
+        let selectedCameraUrl = "";
+        // savedAreas: mảng polygon theo TỶ LỆ (0..1) so với kích thước video gốc
+        // Mỗi polygon là mảng điểm: [{x:0..1, y:0..1}, ...]
+        let savedAreas = [];
+
+        // Trong modal vẽ: tempAreas là các polygon theo pixel (kích thước canvas modal)
+        let tempAreas = [];
+        // Polygon đang vẽ (pixel modal):
+        let currentPolygon = [];
+
+        /* ========= Helpers ========= */
+        // Đặt kích thước pixel thực cho canvas theo kích thước video gốc
+        function fitCanvasToVideoPixel(canvas, video) {
+            // video.videoWidth/video.videoHeight có sau loadedmetadata
+            canvas.width = video.videoWidth || video.clientWidth || 640;
+            canvas.height = video.videoHeight || video.clientHeight || 360;
+            // ensure CSS fills container
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+        }
+
+        // Vẽ lại vùng trên modal canvas
+        function drawModal() {
+            modalCtx.clearRect(0, 0, modalCanvas.width, modalCanvas.height);
+            modalCtx.lineWidth = 2;
+
+            // Vẽ các polygon đã lưu tạm
+            tempAreas.forEach(poly => {
+                if (poly.length < 2) return;
+                modalCtx.beginPath();
+                modalCtx.moveTo(poly[0].x, poly[0].y);
+                for (let i = 1; i < poly.length; i++) modalCtx.lineTo(poly[i].x, poly[i].y);
+                modalCtx.closePath();
+                modalCtx.fillStyle = "rgba(255,0,0,0.2)";
+                modalCtx.strokeStyle = "red";
+                modalCtx.fill(); modalCtx.stroke();
+            });
+
+            // Vẽ polygon đang vẽ (chưa khép)
+            if (currentPolygon.length > 0) {
+                modalCtx.beginPath();
+                modalCtx.moveTo(currentPolygon[0].x, currentPolygon[0].y);
+                for (let i = 1; i < currentPolygon.length; i++) modalCtx.lineTo(currentPolygon[i].x, currentPolygon[i].y);
+                modalCtx.strokeStyle = "yellow";
+                modalCtx.stroke();
+
+                // Vẽ các điểm
+                currentPolygon.forEach(p => {
+                    modalCtx.beginPath();
+                    modalCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+                    modalCtx.fillStyle = "#ffd60a";
+                    modalCtx.fill();
+                });
+            }
+        }
+
+        // Vẽ lại vùng trên main canvas (dựa trên tỷ lệ savedAreas và kích thước pixel mainCanvas)
+        function drawMain() {
+            // Nếu chưa có video gốc kích thước, chờ
+            if (!mainCanvas.width || !mainCanvas.height) return;
+
+            mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
+            mainCtx.lineWidth = 2;
+
+            savedAreas.forEach(poly => {
+                if (!poly || poly.length < 2) return;
+                mainCtx.beginPath();
+                mainCtx.moveTo(poly[0].x * mainCanvas.width, poly[0].y * mainCanvas.height);
+                for (let i = 1; i < poly.length; i++) {
+                    mainCtx.lineTo(poly[i].x * mainCanvas.width, poly[i].y * mainCanvas.height);
+                }
+                mainCtx.closePath();
+                mainCtx.fillStyle = "rgba(255,0,0,0.2)";
+                mainCtx.strokeStyle = "red";
+                mainCtx.fill(); mainCtx.stroke();
+            });
+        }
+
+        // Tạo Path2D từ polygon (pixel) để hit-test
+        function polygonToPath(poly) {
+            const p = new Path2D();
+            if (!poly || poly.length === 0) return p;
+            p.moveTo(poly[0].x, poly[0].y);
+            for (let i = 1; i < poly.length; i++) p.lineTo(poly[i].x, poly[i].y);
+            p.closePath();
+            return p;
+        }
+
+        // Chuyển savedAreas (tỷ lệ) -> tempAreas (pixel theo modalCanvas)
+        function inflateSavedToTemp() {
+            tempAreas = savedAreas.map(poly => poly.map(pt => ({
+                x: pt.x * modalCanvas.width,
+                y: pt.y * modalCanvas.height
+            })));
+        }
+
+        // Lưu tempAreas (pixel modal) -> savedAreas (tỷ lệ theo video)
+        function deflateTempToSaved() {
+            savedAreas = tempAreas.map(poly => poly.map(pt => ({
+                x: pt.x / modalCanvas.width,
+                y: pt.y / modalCanvas.height
+            })));
+        }
+
+        /* ========= Flow UI ========= */
+        cameraContainer.addEventListener("click", () => {
+            if (firstSelection) selectCameraModal.show();
+            else drawAreaModal.show();
+        });
+
+        // Modal 1: chọn camera
+        document.getElementById("cameraForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const location = document.getElementById("locationInput").value.trim();
+            const name = document.getElementById("cameraNameInput").value.trim();
+            selectedCameraUrl = document.getElementById("cameraUrlInput").value.trim();
+
+            cameraLabel.textContent = `${name} - ${location}`;
+
+            // Bật video chính (hiển thị)
+            cameraVideo.src = selectedCameraUrl;
+            cameraVideo.play().catch(() => { });
+
+            // Khi metadata load, set kích thước pixel cho mainCanvas
+            cameraVideo.addEventListener("loadedmetadata", () => {
+                fitCanvasToVideoPixel(mainCanvas, cameraVideo);
+                // mainCanvas hiển thị overlay, nhưng không chặn click (pointer-events none)
+                drawMain();
+            }, { once: true });
+
+            firstSelection = false;
+            selectCameraModal.hide();
+        });
+
+        // Modal 2: mở vẽ vùng
+        document.getElementById('drawAreaModal').addEventListener('shown.bs.modal', () => {
+            // Đồng bộ video vào modal (modal video dùng cùng nguồn)
+            modalVideo.src = selectedCameraUrl;
+            modalVideo.play().catch(() => { });
+
+            modalVideo.addEventListener("loadedmetadata", () => {
+                // Canvas modal bằng kích thước pixel thật
+                fitCanvasToVideoPixel(modalCanvas, modalVideo);
+                // Nạp các vùng đã lưu (tỷ lệ) sang pixel modal
+                inflateSavedToTemp();
+                currentPolygon = [];
+                drawModal();
+            }, { once: true });
+        });
+
+        /* ========= Tương tác vẽ polygon trong modal ========= */
+        modalCanvas.addEventListener("click", (e) => {
+            // Lấy toạ độ click theo pixel canvas (bù scale CSS nếu có)
+            const rect = modalCanvas.getBoundingClientRect();
+            const scaleX = modalCanvas.width / rect.width;
+            const scaleY = modalCanvas.height / rect.height;
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
+            const clickPt = { x, y };
+
+            // 1) Nếu click vào polygon đã lưu -> xóa polygon đó
+            for (let i = 0; i < tempAreas.length; i++) {
+                const path = polygonToPath(tempAreas[i]);
+                if (modalCtx.isPointInPath(path, x, y)) {
+                    tempAreas.splice(i, 1);
+                    drawModal();
+                    return;
+                }
+            }
+
+            // 2) Nếu đang vẽ polygon:
+            if (currentPolygon.length === 0) {
+                currentPolygon.push(clickPt);
+            } else {
+                const first = currentPolygon[0];
+                const dist = Math.hypot(first.x - x, first.y - y);
+                // Click gần điểm đầu -> khép polygon
+                if (currentPolygon.length >= 2 && dist <= 10) {
+                    // Chỉ khép nếu có >= 3 điểm khác nhau
+                    if (currentPolygon.length >= 3) {
+                        tempAreas.push([...currentPolygon]);
+                    }
+                    currentPolygon = [];
+                } else {
+                    currentPolygon.push(clickPt);
+                }
+            }
+            drawModal();
+        });
+
+        // Nút xóa polygon đang vẽ dở
+        clearTempBtn.addEventListener("click", () => {
+            currentPolygon = [];
+            drawModal();
+        });
+
+        // Lưu vùng về main (tỷ lệ) và vẽ lại
+        saveAreaBtn.addEventListener("click", () => {
+            // Nếu đang vẽ dở mà chưa khép -> bỏ
+            currentPolygon = [];
+            // Chuyển pixel modal -> tỷ lệ
+            deflateTempToSaved();
+
+            // Đồng bộ lại kích thước canvas chính theo video chính
+            fitCanvasToVideoPixel(mainCanvas, cameraVideo);
+
+            // Vẽ lại ở màn hình chính theo kích thước video chính
+            drawMain();
+        });
+
+        /* ========= Đảm bảo không lệch khi resize cửa sổ ========= */
+        window.addEventListener("resize", () => {
+            // Khi resize, CSS scale hiển thị, nhưng canvas pixel size vẫn dựa vào video gốc.
+            // chỉ cần vẽ lại overlay theo savedAreas.
+            drawMain();
+        });
+    </script>
+</body>
+
+</html>

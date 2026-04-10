@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" href="favicon.ico" />
+    <title>ASI - AI - Sửa khuôn mặt</title>
+    <!-- BEGIN Includes Styles  -->
+    <script src="assets/includes/styles.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <!-- END Includes Styles  -->
+</head>
+
+<body>
+    <script src="assets/js/body_open.js"></script>
+    <!-- BEGIN Site -->
+    <div class="site full-height">
+        <script src="assets/includes/site-sidebar.js"></script>
+        <!-- BEGIN Site Main -->
+        <div class="site-main h-100 d-flex flex-column" id="site-main" data-overlayscrollbars-initialize>
+            <!-- BEGIN Page Header -->
+            <div
+                class="page-header py-3 px-1 flex-shrink-0 mb-auto sticky-top shadow-sm border border-primary border-opacity-10" style="min-height: 57px;">
+                <div class="container-fluid">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="page-header-start">
+                            <h4 class="text-primary fs-3 lh-1 fw-bold mb-0"></span>Sửa khuôn mặt</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END Page Header -->
+            <!-- BEGIN Page Content -->
+
+            <div class="page-content flex-grow-1 px-1 custom-scroll" data-overlayscrollbars-initialize>
+                <div class="container-fluid h-100 d-flex flex-column">
+                    <div class="flex-grow-1">
+                        <div class="row h-100 g-3 align-items-stretch mb-3 mt-1">
+                            <div class="col-lg-8">
+                                <div class="card card-primary shadow-sm h-100">
+                                    <div class="card-header border-bottom-0">
+                                        <h6 class="card-title text-primary fw-bold mb-0 py-1">Sửa đối tượng</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row gx-3">
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <h6 class="c-title text-uppercase text-primary fw-bold mb-2">Thông
+                                                        tin đối tượng</h6>
+                                                    <div class="input-group-wlb mb-2">
+                                                        <label class="small opacity-50">Tên đối tượng</label>
+                                                        <div class="input-wrap">
+                                                            <input type="text" class="form-control" value="Trương Quang Trung" placeholder="Nguyễn">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <h6 class="c-title text-uppercase text-primary fw-bold mb-2">Danh sách</h6>
+                                                    <div class="input-group-wlb mb-2">
+                                                        <label class="small opacity-50">Chọn danh sách</label>
+                                                        <div class="input-wrap w-100">
+                                                            <select id="list" name="list" class="form-control w-100">
+                                                                <option value="valid">Danh sách hợp lệ</option>
+                                                                <option value="invalid">Danh sách không hợp lệ</option>
+                                                                <option value="invalid">Danh sách cấm </option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div class="mb-3">
+                                                    <h6 class="c-title text-uppercase text-primary fw-bold mb-2">Thư
+                                                        viện hình ảnh</h6>
+                                                    <label class="mb-1">Ảnh khuôn mặt</label>
+                                                    <div id="imageFaceDropzone" class="dropzone dz-clickable">
+                                                        <div class="dz-default dz-message">
+                                                            <p class="text-center opacity-50 mb-0"><i class="fa-regular fs-2 fa-image"></i></p>
+                                                            <p class="small opacity-50 text-center mb-0">Chọn nhiều ảnh tải lên</p>
+                                                        </div>
+                                                    </div>
+                                                    <p class="mt-1 small opacity-50 mb-2">Tối đa 5 ảnh. Dung lượng tối
+                                                        đa: 2Mb / ảnh</p>
+                                                    <hr class="mb-2">
+                                                    <label class="mb-1">Danh sách ảnh</label>
+                                                    <div class="row g-2">
+                                                        <div class="col-4 col-md-3">
+                                                            <div class="media-placeholder-create-face media-placeholder ratio-1-1 rounded d-flex align-items-center justify-content-center upload-img position-relative">
+                                                                <div class="upload-content text-center position-absolute translate-middle top-50 start-50 opacity-75">
+                                                                    <i class="fa-regular fa-file-image fa-2x text-muted mb-2"></i>
+                                                                    <p class="small text-muted mb-0">Chọn ảnh</p>
+                                                                </div>
+                                                                <div class="media-inner-create-face media-inner d-flex justify-content-end align-items-start position-absolute top-0 end-0 p-2 d-none">
+                                                                    <button class="btn btn-none btn-24"><i class="fa-solid fa-lg fa-xmark text-danger"></i></button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="text-center small mt-1">Chính diện</div>
+                                                        </div>
+                                                        <div class="col-4 col-md-3">
+                                                            <div class="media-placeholder-create-face media-placeholder ratio-1-1 rounded d-flex align-items-center justify-content-center upload-img position-relative">
+                                                                <div class="upload-content text-center position-absolute translate-middle top-50 start-50 opacity-75">
+                                                                    <i class="fa-regular fa-file-image fa-2x text-muted mb-2"></i>
+                                                                    <p class="small text-muted mb-0">Chọn ảnh</p>
+                                                                </div>
+                                                                <div class="media-inner-create-face media-inner d-flex justify-content-end align-items-start position-absolute top-0 end-0 p-2 d-none">
+                                                                    <button class="btn btn-none btn-24"><i class="fa-solid fa-lg fa-xmark text-danger"></i></button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="text-center small mt-1">Chính diện</div>
+                                                        </div>
+                                                        <div class="col-4 col-md-3">
+                                                            <div class="media-placeholder-create-face media-placeholder ratio-1-1 rounded d-flex align-items-center justify-content-center upload-img position-relative">
+                                                                <div class="upload-content text-center position-absolute translate-middle top-50 start-50 opacity-75">
+                                                                    <i class="fa-regular fa-file-image fa-2x text-muted mb-2"></i>
+                                                                    <p class="small text-muted mb-0">Chọn ảnh</p>
+                                                                </div>
+                                                                <div class="media-inner-create-face media-inner d-flex justify-content-end align-items-start position-absolute top-0 end-0 p-2 d-none">
+                                                                    <button class="btn btn-none btn-24"><i class="fa-solid fa-lg fa-xmark text-danger"></i></button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="text-center small mt-1">Chính diện</div>
+                                                        </div>
+                                                        <div class="col-4 col-md-3">
+                                                            <div class="media-placeholder-create-face media-placeholder ratio-1-1 rounded d-flex align-items-center justify-content-center upload-img position-relative">
+                                                                <div class="upload-content text-center position-absolute translate-middle top-50 start-50 opacity-75">
+                                                                    <i class="fa-regular fa-file-image fa-2x text-muted mb-2"></i>
+                                                                    <p class="small text-muted mb-0">Chọn ảnh</p>
+                                                                </div>
+                                                                <div class="media-inner-create-face media-inner d-flex justify-content-end align-items-start position-absolute top-0 end-0 p-2 d-none">
+                                                                    <button class="btn btn-none btn-24"><i class="fa-solid fa-lg fa-xmark text-danger"></i></button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="text-center small mt-1">Trên xuống</div>
+                                                        </div>
+                                                        <div class="col-4 col-md-3">
+                                                            <div class="media-placeholder-create-face media-placeholder ratio-1-1 rounded d-flex align-items-center justify-content-center upload-img position-relative">
+                                                                <div class="upload-content text-center position-absolute translate-middle top-50 start-50 opacity-75">
+                                                                    <i class="fa-regular fa-file-image fa-2x text-muted mb-2"></i>
+                                                                    <p class="small text-muted mb-0">Chọn ảnh</p>
+                                                                </div>
+                                                                <div class="media-inner-create-face media-inner d-flex justify-content-end align-items-start position-absolute top-0 end-0 p-2 d-none">
+                                                                    <button class="btn btn-none btn-24"><i class="fa-solid fa-lg fa-xmark text-danger"></i></button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="text-center small mt-1">Dưới lên</div>
+                                                        </div>
+                                                    </div>
+                                                    <hr>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer border-top-0 bg-transparent">
+                                        <div class="text-end border-top py-2">
+                                            <button class="btn btn-success text-white px-4" onclick="location.href='management-object-edit.html';">Cập Nhật</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END Page Content -->
+            </div>
+            <!-- END Site Main-->
+        </div>
+        <!-- END Site Header -->
+    </div>
+    <!-- END Site -->
+
+    <!-- BEGIN Inlucde JS -->
+    <script src="assets/includes/plugins.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- END Inlucde JS -->
+    <!-- BEGIN Only for this page  -->
+    <script>
+        //Menu Active
+        document.querySelector('.item-management-face > .nav-link').classList.add("active");
+
+    </script>
+    <script src="./assets/js/face-violation-create.js"></script>
+    </body>
+
+</html>

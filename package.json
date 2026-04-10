@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "animate.css": "^4.1.1",
+    "bootstrap": "^5.3.7",
+    "bs5-lightbox": "^1.8.3",
+    "chart.js": "^4.5.0",
+    "cleave.js": "^1.6.0",
+    "dropzone": "^6.0.0-beta.2",
+    "flatpickr": "^4.6.13",
+    "flickity": "^3.0.0",
+    "highcharts": "^11.0.1",
+    "intro.js": "^7.0.1",
+    "isotope-layout": "^3.0.6",
+    "js-cookie": "^3.0.5",
+    "moment": "^2.29.4",
+    "nice-select2": "^2.1.0",
+    "overlayscrollbars": "^2.1.1"
+  },
+  "devDependencies": {
+    "video.js": "^8.3.0"
+  }
+}
